@@ -1,7 +1,7 @@
 {
-  "versionCode": 43,
-  "version": "2.1.4",
-  "url": "https://aka.doubaocdn.com/s/acmNsOfTvP",
-  "size": 11529961,
-  "notes": "2.1.4：会员歌自动换同曲最热免费翻唱补位；30 秒试听片段自动跳过；竖版状态行精简；现场/Live 版过滤"
+  "versionCode": 46,
+  "version": "2.3.1",
+  "url": "https://aka.doubaocdn.com/s/IM2LmmDpDS",
+  "size": 11539672,
+  "notes": "v2.3.1：新增酷我音源（播放前实时换直链，绕开会员试听）；曲库 288 首中原唱 219 首、翻唱补位 69 首；竖屏窄窗底部状态行不再被裁切。"
 }

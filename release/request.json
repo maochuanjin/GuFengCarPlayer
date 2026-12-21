@@ -1,5 +1,5 @@
 {
-  "version": "2.1.4",
-  "url": "https://aka.doubaocdn.com/s/acmNsOfTvP",
-  "notes": "v2.1.4 更新内容：\n- 系统歌单 288 首：会员歌自动用同曲最热免费翻唱补位，列表不再出现 30 秒试听片段\n- 播放前多候选择优：实测最快且完整的那条源\n- 现场/Live/演唱会 版自动过滤\n- 左右分屏、手机比例竖版、竖版状态行排版修正"
+  "version": "2.3.1",
+  "url": "https://aka.doubaocdn.com/s/IM2LmmDpDS",
+  "notes": "新增酷我音源实时换链；原唱 219 首 / 翻唱 69 首；竖屏状态行修复"
 }
