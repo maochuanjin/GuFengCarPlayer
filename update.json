@@ -1,7 +1,7 @@
 {
-  "versionCode": 28,
-  "versionName": "1.8.2",
+  "versionCode": 29,
+  "versionName": "1.8.3",
   "url": "https://aka.doubaocdn.com/s/xwkVV2V3BL",
   "size": 11616463,
-  "changelog": "新增 GitHub Releases 更新渠道与多镜像远程清单；三条更新渠道并行检查、取版本最高的一条；分屏只适配左右分屏的竖高窗口；更新日志可写入 logcat 便于排查。"
+  "changelog": "（更新通道联调测试条）验证自动发现新版本、下载与覆盖安装。"
 }
