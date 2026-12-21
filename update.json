@@ -1,7 +1,7 @@
 {
-  "versionCode": 29,
-  "versionName": "1.8.3",
-  "url": "https://aka.doubaocdn.com/s/l4GiKgXXdI",
+  "versionCode": 30,
+  "versionName": "1.8.4",
+  "url": "https://github.com/maochuanjin/GuFengCarPlayer/releases/download/v1.8.3/GuFengCarPlayer-1.8.3.apk",
   "size": 11505396,
-  "changelog": "GitHub Releases 附件下载自动回退镜像（国内直连 github.com 常被 TLS 拦截，失败后自动换 gh-proxy 重下）；更新渠道仍为三路并行取最高版。"
+  "changelog": "镜像回退链路测试（临时）"
 }
