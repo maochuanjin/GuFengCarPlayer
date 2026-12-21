@@ -1,7 +1,7 @@
 {
-  "versionCode": 31,
-  "versionName": "1.8.5",
-  "url": "https://github.com/maochuanjin/GuFengCarPlayer/releases/download/v1.8.4/GuFengCarPlayer-1.8.4.apk",
+  "versionCode": 30,
+  "versionName": "1.8.4",
+  "url": "https://aka.doubaocdn.com/s/VW7jXyCSXS",
   "size": 11505508,
-  "changelog": "镜像回退链路验证（临时清单，测完即回滚）"
+  "changelog": "1) 远程清单请求加时间戳，绕开 gh-proxy / jsDelivr 对 raw 文件的缓存，新版本发布后能立即读到；2) 下载失败自动回退国内镜像（gh-proxy / ghproxy）重试，GitHub Releases 附件直连被拦也能升。"
 }
