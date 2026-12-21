@@ -1,7 +1,7 @@
 {
-  "versionCode": 30,
-  "versionName": "1.8.4",
-  "url": "https://aka.doubaocdn.com/s/VW7jXyCSXS",
-  "size": 11505508,
-  "changelog": "1) 远程清单请求加时间戳，绕开 gh-proxy / jsDelivr 对 raw 文件的缓存，新版本发布后能立即读到；2) 下载失败自动回退国内镜像（gh-proxy / ghproxy）重试，GitHub Releases 附件直连被拦也能升。"
+  "versionCode": 32,
+  "versionName": "1.8.6",
+  "url": "https://aka.doubaocdn.com/s/GqX250YKqa",
+  "size": 11503139,
+  "changelog": "1. 曲库深度清洗：剔除广场舞/并四/快三/经文敬拜/日语歌/器乐演奏/AI 生成/电音混音等不符合定位的条目，古风人声精选 58 首、抖音快手热歌榜 75 首。\n2. 分屏适配：左右分屏窄窗（含手机比例）自动切换竖排版式，分屏下上一曲/下一曲/暂停/歌词与配色随封面联动均正常。\n3. 播放页配色继续跟随封面主色，歌词逐行同步高亮。"
 }

@@ -1,5 +1,5 @@
 {
-  "version": "1.8.4",
-  "url": "https://aka.doubaocdn.com/s/VW7jXyCSXS",
-  "notes": "v1.8.4\n\n- 远程清单请求加时间戳，绕开 gh-proxy / jsDelivr 的 raw 文件缓存（之前发布后可能长时间读到旧清单）\n- GitHub Releases 附件下载自动回退镜像：直连 github.com 失败（国内常见 TLS 拦截）时依次换 gh-proxy、ghproxy 重下\n- 清单与 GitHub Releases 两个渠道同时取版本号，按 versionName 取最高"
+  "version": "1.8.6",
+  "url": "https://aka.doubaocdn.com/s/GqX250YKqa",
+  "notes": "曲库深度清洗（去广场舞/经文/日语/器乐/电音/AI），分屏窄窗自动竖排版式，歌词逐行同步。"
 }
