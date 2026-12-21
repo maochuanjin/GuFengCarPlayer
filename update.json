@@ -1,7 +1,8 @@
 {
-  "versionCode": 46,
-  "version": "2.3.1",
-  "url": "https://aka.doubaocdn.com/s/IM2LmmDpDS",
-  "size": 11539672,
-  "notes": "v2.3.1：新增酷我音源（播放前实时换直链，绕开会员试听）；曲库 288 首中原唱 219 首、翻唱补位 69 首；竖屏窄窗底部状态行不再被裁切。"
+  "versionCode": 47,
+  "version": "2.3.2",
+  "versionName": "2.3.2",
+  "url": "https://aka.doubaocdn.com/s/uMJzhwArfX",
+  "size": 11539729,
+  "notes": "v2.3.2：新增酷我音源（播放前实时换直链，绕开会员试听）；曲库 288 首中原唱 219 首、翻唱补位 69 首；修正更新弹窗版本号显示。"
 }
