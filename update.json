@@ -1,7 +1,7 @@
 {
-  "versionCode": 29,
-  "versionName": "1.8.3",
+  "versionCode": 28,
+  "versionName": "1.8.2",
   "url": "https://aka.doubaocdn.com/s/lhBPVgRAwA",
   "size": 11612722,
-  "changelog": "（更新通道联调测试条）验证自动发现新版本、下载与覆盖安装。"
+  "changelog": "新增 GitHub Releases 更新渠道；远程清单支持多镜像（gh-proxy / jsDelivr）并行回退；更新检查不再因一条渠道失败就放弃，而是取所有渠道里版本最高的一条；分屏只适配左右分屏的竖高窗口；新增 logcat 标签 GufengUpdate 便于排查升级问题。"
 }
