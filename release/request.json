@@ -1,5 +1,5 @@
 {
-  "version": "1.8.3",
-  "url": "https://aka.doubaocdn.com/s/l4GiKgXXdI",
-  "notes": "v1.8.3\n\n- GitHub Releases 附件下载失败时自动回退到国内镜像（gh-proxy / ghproxy）重试\n- 保留 v1.8.2 的全部更新渠道改动：三路并行取最高版本、多镜像清单、GufengUpdate 日志\n- Release 附件由 GitHub Actions 自动上传（提交 release/request.json 即可发版）"
+  "version": "1.8.4",
+  "url": "https://aka.doubaocdn.com/s/VW7jXyCSXS",
+  "notes": "v1.8.4\n\n- 远程清单请求加时间戳，绕开 gh-proxy / jsDelivr 的 raw 文件缓存（之前发布后可能长时间读到旧清单）\n- GitHub Releases 附件下载自动回退镜像：直连 github.com 失败（国内常见 TLS 拦截）时依次换 gh-proxy、ghproxy 重下\n- 清单与 GitHub Releases 两个渠道同时取版本号，按 versionName 取最高"
 }
