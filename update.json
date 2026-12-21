@@ -1,8 +1,8 @@
 {
-  "versionCode": 47,
-  "version": "2.3.2",
-  "versionName": "2.3.2",
-  "url": "https://aka.doubaocdn.com/s/uMJzhwArfX",
-  "size": 11539729,
-  "notes": "v2.3.2：新增酷我音源（播放前实时换直链，绕开会员试听）；曲库 288 首中原唱 219 首、翻唱补位 69 首；修正更新弹窗版本号显示。"
+  "versionCode": 48,
+  "version": "2.4.0",
+  "versionName": "2.4.0",
+  "url": "https://aka.doubaocdn.com/s/awnFllV6A0",
+  "size": 11664376,
+  "notes": "v2.4.0：新增网易云 320k 换链源（走 yinyueku.cn 代理，可拿全曲非试听）；原唱 286 首 / 翻唱 2 首；酷我实时换链继续作为备用源。"
 }
