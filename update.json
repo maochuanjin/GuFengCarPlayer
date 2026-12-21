@@ -1,8 +1,8 @@
 {
-  "versionCode": 49,
-  "version": "2.5.0",
-  "versionName": "2.5.0",
-  "url": "https://aka.doubaocdn.com/s/oaCOCVQdFR",
-  "size": 12998859,
-  "notes": "v2.5.0：软件内搜索（网易云+酷我，一键加歌进歌单）；接口登记表 endpoints.json（只保留实测可用接口，失效站点全部剔除）；曲库扩到 366 首（原唱 363 / 翻唱 2 / 现场 1），现场版换回录音室原唱 16 首，新增热门古风 DJ 8 首；每周体检改成先跨源换链补位再判失效；每周新歌改用网易云榜单+320k 换链。"
+  "versionCode": 50,
+  "versionName": "2.5.1",
+  "url": "https://aka.doubaocdn.com/s/voWp9VymDA",
+  "size": 11659698,
+  "notes": "2.5.1：恢复古风热门 DJ 版（共 8 首，互不重复）；修正封面 http→https；清理 3 首外语/韩语误入曲目；曲库 363 首（原唱为主，含 8 首 DJ 版）；搜索加歌、音源登记、周更新、离线缓存、分屏与竖屏自适应均已可用。",
+  "force": false
 }
