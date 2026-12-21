@@ -1,8 +1,8 @@
 {
-  "versionCode": 48,
-  "version": "2.4.0",
-  "versionName": "2.4.0",
-  "url": "https://aka.doubaocdn.com/s/awnFllV6A0",
-  "size": 11664376,
-  "notes": "v2.4.0：新增网易云 320k 换链源（走 yinyueku.cn 代理，可拿全曲非试听）；原唱 286 首 / 翻唱 2 首；酷我实时换链继续作为备用源。"
+  "versionCode": 49,
+  "version": "2.5.0",
+  "versionName": "2.5.0",
+  "url": "https://aka.doubaocdn.com/s/oaCOCVQdFR",
+  "size": 12998859,
+  "notes": "v2.5.0：软件内搜索（网易云+酷我，一键加歌进歌单）；接口登记表 endpoints.json（只保留实测可用接口，失效站点全部剔除）；曲库扩到 366 首（原唱 363 / 翻唱 2 / 现场 1），现场版换回录音室原唱 16 首，新增热门古风 DJ 8 首；每周体检改成先跨源换链补位再判失效；每周新歌改用网易云榜单+320k 换链。"
 }
