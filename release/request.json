@@ -1,0 +1,5 @@
+{
+  "version": "1.8.2",
+  "url": "https://aka.doubaocdn.com/s/lhBPVgRAwA",
+  "notes": "首个通过 GitHub Actions 发布的版本。\n\n- 新增 GitHub Releases 自动发布：改 release/request.json 并提交，工作流自动下载 APK、建 tag、传附件\n- 更新检查改为三条渠道并行（远程清单多镜像 / GitHub Releases / 本地 U 盘），取版本最高的一条\n- 分屏只适配左右分屏的竖高窗口\n- logcat 标签 GufengUpdate 可查更新排查日志"
+}
