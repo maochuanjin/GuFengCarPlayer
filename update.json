@@ -1,8 +1,8 @@
 {
-  "code": 79,
-  "versionName": "2.9.6",
-  "url": "https://github.com/maochuanjin/GuFengCarPlayer/releases/download/v2.9.6/GuFengCarPlayer-2.9.6.apk",
-  "size": 13752679,
+  "code": 80,
+  "versionName": "2.9.7",
+  "url": "https://github.com/maochuanjin/GuFengCarPlayer/releases/download/v2.9.7/GuFengCarPlayer-2.9.7.apk",
+  "size": 13758705,
   "force": false,
-  "notes": "修复最热门TOP300/榜单大量歌曲放不出来：按 mediaId 取当前歌不再错位、跳过不再删歌、过期直链按歌名重新换链、起播卡死 9 秒自动换源。"
+  "notes": "删除快速跳过自动降权；新增身份库与后台补 id，换源时状态栏有提示。"
 }
