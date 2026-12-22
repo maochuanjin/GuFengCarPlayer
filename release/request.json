@@ -1,5 +1,5 @@
 {
-  "version": "2.8.9",
-  "url": "https://aka.doubaocdn.com/s/Jf3rp2JwH5",
-  "notes": "补歌提速：三榜并行抓、8 路换链、去掉重复探测，140 秒→待测；建索引稳定 1 秒内；搜索三键即时联想。"
+  "version": "2.9.0",
+  "url": "https://aka.doubaocdn.com/s/PUtKSbkjTq",
+  "notes": "补歌提速：三榜单并行抓取、换链并发10、去掉重复探测；修正换链超时(4s->6s)导致的漏歌，实测 140 秒 -> 56 秒，收录 38 -> 40 首。"
 }

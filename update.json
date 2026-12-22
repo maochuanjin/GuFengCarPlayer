@@ -1,8 +1,8 @@
 {
-  "versionCode": 72,
-  "versionName": "2.8.9",
-  "url": "https://github.com/maochuanjin/GuFengCarPlayer/releases/download/v2.8.9/GuFengCarPlayer-2.8.9.apk",
-  "size": 13639117,
-  "notes": "1) 补歌提速：三个榜单并行抓取、换链并发 4→8、去掉换链后的重复探测、超时收紧，同样一批候选从 140 秒降到 30 秒量级。2) 建搜索索引稳定在 1 秒内。3) 搜索支持歌名/歌手/拼音首字母三键即时联想。4) 更新包地址改成 GitHub Release 固定链接，不再随临时链接过期而失效。",
-  "force": false
+  "code": 73,
+  "versionName": "2.9.0",
+  "url": "https://github.com/maochuanjin/GuFengCarPlayer/releases/download/v2.9.0/GuFengCarPlayer-2.9.0.apk",
+  "size": 13639074,
+  "force": false,
+  "notes": "补歌提速至 56 秒（原 140 秒），修掉换链超时过短导致的漏歌，收录 40 首。"
 }
