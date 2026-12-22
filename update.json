@@ -1,8 +1,8 @@
 {
-  "code": 73,
-  "versionName": "2.9.0",
-  "url": "https://github.com/maochuanjin/GuFengCarPlayer/releases/download/v2.9.0/GuFengCarPlayer-2.9.0.apk",
-  "size": 13639074,
+  "code": 77,
+  "versionName": "2.9.4",
+  "url": "https://github.com/maochuanjin/GuFengCarPlayer/releases/download/v2.9.4/GuFengCarPlayer-2.9.4.apk",
+  "size": 13646512,
   "force": false,
-  "notes": "补歌提速至 56 秒（原 140 秒），修掉换链超时过短导致的漏歌，收录 40 首。"
+  "notes": "修复新歌入库后消失：保存歌曲身份、过期链接自动换新、搜索索引热更新。"
 }
