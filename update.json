@@ -2,7 +2,7 @@
   "code": 87,
   "versionName": "2.9.14",
   "url": "https://github.com/maochuanjin/GuFengCarPlayer/releases/download/v2.9.14/GuFengCarPlayer-2.9.14.apk",
-  "size": 13850146,
+  "size": 13916667,
   "force": false,
   "notes": "打开只复原上次歌单并从第一首开播；没网自动放离线歌单；网络恢复后当前这首放完无缝接回上次歌单。"
 }
