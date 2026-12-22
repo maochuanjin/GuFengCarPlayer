@@ -1,8 +1,8 @@
 {
-  "code": 80,
-  "versionName": "2.9.7",
-  "url": "https://github.com/maochuanjin/GuFengCarPlayer/releases/download/v2.9.7/GuFengCarPlayer-2.9.7.apk",
-  "size": 13758705,
+  "code": 81,
+  "versionName": "2.9.8",
+  "url": "https://github.com/maochuanjin/GuFengCarPlayer/releases/download/v2.9.8/GuFengCarPlayer-2.9.8.apk",
+  "size": 13781121,
   "force": false,
-  "notes": "删除快速跳过自动降权；新增身份库与后台补 id，换源时状态栏有提示。"
+  "notes": "修复播放时大量歌曲自动跳过（随机播放换链导致下标乱跳）。"
 }
