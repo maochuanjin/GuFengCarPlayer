@@ -1,8 +1,8 @@
 {
-  "code": 77,
-  "versionName": "2.9.4",
-  "url": "https://github.com/maochuanjin/GuFengCarPlayer/releases/download/v2.9.4/GuFengCarPlayer-2.9.4.apk",
-  "size": 13646512,
+  "code": 78,
+  "versionName": "2.9.5",
+  "url": "https://github.com/maochuanjin/GuFengCarPlayer/releases/download/v2.9.5/GuFengCarPlayer-2.9.5.apk",
+  "size": 13648304,
   "force": false,
-  "notes": "修复新歌入库后消失：保存歌曲身份、过期链接自动换新、搜索索引热更新。"
+  "notes": "修复分类页一直显示「曲库正在收录」且为空；修复换链 sign 过期导致大量歌 403 播不出来。"
 }
