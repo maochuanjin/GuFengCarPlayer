@@ -1,8 +1,8 @@
 {
-  "code": 85,
-  "versionName": "2.9.12",
-  "url": "https://github.com/maochuanjin/GuFengCarPlayer/releases/download/v2.9.12/GuFengCarPlayer-2.9.12.apk",
-  "size": 13669520,
+  "code": 86,
+  "versionName": "2.9.13",
+  "url": "https://github.com/maochuanjin/GuFengCarPlayer/releases/download/v2.9.13/GuFengCarPlayer-2.9.13.apk",
+  "size": 13958000,
   "force": false,
-  "notes": "起播优化：不再每次都等满1.4秒的源探测，下一首的直链提前换好，实测连播12首起播0.6~1.2秒，无跳过。"
+  "notes": "分类去「现场珍藏」换「古风国风」；离线听歌只缓存完整听元的歌；播放时往后 5 首提前调源。"
 }
