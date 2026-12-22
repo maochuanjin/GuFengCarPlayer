@@ -1,8 +1,8 @@
 {
-  "code": 86,
-  "versionName": "2.9.13",
-  "url": "https://github.com/maochuanjin/GuFengCarPlayer/releases/download/v2.9.13/GuFengCarPlayer-2.9.13.apk",
-  "size": 13958000,
+  "code": 87,
+  "versionName": "2.9.14",
+  "url": "https://github.com/maochuanjin/GuFengCarPlayer/releases/download/v2.9.14/GuFengCarPlayer-2.9.14.apk",
+  "size": 13850146,
   "force": false,
-  "notes": "分类去掉「现场珍藏」换「古风国风」；离线听歌只缓存完整听完的歌；播放时往后 5 首提前调源。"
+  "notes": "打开只复原上次歌单并从第一首开播；没网自动放离线歌单；网络恢复后当前这首放完无缝接回上次歌单。"
 }
