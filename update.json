@@ -1,8 +1,8 @@
 {
-  "versionCode": 71,
-  "versionName": "2.8.8",
-  "url": "https://aka.doubaocdn.com/s/N5sxKRhKbd",
-  "size": 13919430,
-  "notes": "1) 在线周更补歌真正跑通：网易云热歌榜 + 酷狗 + QQ 三榜合并去重、并发换链，补进曲库后直接能放，状态栏和「音源」弹窗能看到本次补了几首。2) 建搜索索引从 7 秒压到 1 秒（4 核并行 + ICU 惰性初始化），开 App 就能秒搜。3) 搜索支持歌名/歌手/拼音首字母前三键即时联想。",
+  "versionCode": 72,
+  "versionName": "2.8.9",
+  "url": "https://github.com/maochuanjin/GuFengCarPlayer/releases/download/v2.8.9/GuFengCarPlayer-2.8.9.apk",
+  "size": 13639117,
+  "notes": "1) 补歌提速：三个榜单并行抓取、换链并发 4→8、去掉换链后的重复探测、超时收紧，同样一批候选从 140 秒降到 30 秒量级。2) 建搜索索引稳定在 1 秒内。3) 搜索支持歌名/歌手/拼音首字母三键即时联想。4) 更新包地址改成 GitHub Release 固定链接，不再随临时链接过期而失效。",
   "force": false
 }
