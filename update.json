@@ -1,8 +1,8 @@
 {
-  "code": 81,
-  "versionName": "2.9.8",
-  "url": "https://github.com/maochuanjin/GuFengCarPlayer/releases/download/v2.9.8/GuFengCarPlayer-2.9.8.apk",
-  "size": 13781121,
+  "code": 85,
+  "versionName": "2.9.12",
+  "url": "https://github.com/maochuanjin/GuFengCarPlayer/releases/download/v2.9.12/GuFengCarPlayer-2.9.12.apk",
+  "size": 13669520,
   "force": false,
-  "notes": "修复播放时大量歌曲自动跳过（随机播放换链导致下标乱跳）。"
+  "notes": "起播优化：不再每次都等满1.4秒的源探测，下一首的直链提前换好，实测连播12首起播0.6~1.2秒，无跳过。"
 }
