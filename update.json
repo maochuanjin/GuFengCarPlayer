@@ -1,8 +1,8 @@
 {
-  "code": 87,
-  "versionName": "2.9.14",
-  "url": "https://github.com/maochuanjin/GuFengCarPlayer/releases/download/v2.9.14/GuFengCarPlayer-2.9.14.apk",
-  "size": 13916667,
+  "code": 88,
+  "versionName": "2.9.15",
+  "url": "https://github.com/maochuanjin/GuFengCarPlayer/releases/download/v2.9.15/GuFengCarPlayer-2.9.15.apk",
+  "size": 13850290,
   "force": false,
-  "notes": "打开只复原上次歌单并从第一首开播；没网自动放离线歌单；网络恢复后当前这首放完无缝接回上次歌单。"
+  "notes": "点不喜欢立刻切下一首，并从待播队列里逐条删除，不再边播边重建列表。"
 }
