@@ -1,7 +1,7 @@
 {
-  "code": 90,
-  "versionName": "2.9.17",
-  "url": "https://github.com/maochuanjin/GuFengCarPlayer/releases/download/v2.9.17/GuFengCarPlayer-2.9.17.apk",
-  "size": 13921042,
-  "notes": "GD 免签名换链 + JOOX 港台版权源；搜索四源并发、繁简归一、录音室优先；同名索引三级回落；工具箱支持恢复出厂设置与诊断一键分享；播放页标注源与码率。"
+  "code": 91,
+  "versionName": "2.9.18",
+  "url": "https://github.com/maochuanjin/GuFengCarPlayer/releases/download/v2.9.18/GuFengCarPlayer-2.9.18.apk",
+  "size": 14064427,
+  "notes": "现场版自动让位录音室版；播放模式三态图标分明；音源面板不再裁半行；GD 接口连续失败自动静默 24 小时；断网优先切已缓存歌单、无缓存则放本机音乐；全库搜索两段式，0.6 秒先出结果；分屏窄窗封面缩成小方块置于歌名上方。"
 }
