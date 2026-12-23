@@ -1,7 +1,7 @@
 {
-  "code": 91,
-  "versionName": "2.9.18",
-  "url": "https://github.com/maochuanjin/GuFengCarPlayer/releases/download/v2.9.18/GuFengCarPlayer-2.9.18.apk",
-  "size": 14064427,
-  "notes": "现场版自动让位录音室版；播放模式三态图标分明；音源面板不再裁半行；GD 接口连续失败自动静默 24 小时；断网优先切已缓存歌单、无缓存则放本机音乐；全库搜索两段式，0.6 秒先出结果；分屏窄窗封面缩成小方块置于歌名上方。"
+  "code": 92,
+  "versionName": "2.9.19",
+  "url": "https://github.com/maochuanjin/GuFengCarPlayer/releases/download/v2.9.19/GuFengCarPlayer-2.9.19.apk",
+  "size": 13996375,
+  "notes": "榜单曲库首发一次铺 500 首（上限 1200）、每周 +120；QQ 扩到热歌/流行指数/飙升三个榜；睡眠定时与恢复出厂改成深色弹窗；分类卡片曲目数改为封面角标；单曲循环图标重画；状态行跟随当前曲目。"
 }
