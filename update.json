@@ -1,8 +1,7 @@
 {
-  "code": 88,
-  "versionName": "2.9.15",
-  "url": "https://github.com/maochuanjin/GuFengCarPlayer/releases/download/v2.9.15/GuFengCarPlayer-2.9.15.apk",
-  "size": 13850290,
-  "force": false,
-  "notes": "点不喜欢立刻切下一首，并从待播队列里逐条删除，不再边播边重建列表。"
+  "code": 89,
+  "versionName": "2.9.16",
+  "url": "https://github.com/maochuanjin/GuFengCarPlayer/releases/download/v2.9.16/GuFengCarPlayer-2.9.16.apk",
+  "size": 14017924,
+  "notes": "听到 80% 即进离线歌单；热度=当前榜位+历史进榜互补；搜索打通 QQ音乐（自动回落到能播的源）；工具箱：缓存管理/诊断导出/歌单备份恢复/睡眠定时；源健康自动降权；喜欢即预存；方向盘长按快进；开机自启。"
 }
