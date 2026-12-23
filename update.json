@@ -1,7 +1,7 @@
 {
-  "code": 92,
-  "versionName": "2.9.19",
-  "url": "https://github.com/maochuanjin/GuFengCarPlayer/releases/download/v2.9.19/GuFengCarPlayer-2.9.19.apk",
-  "size": 13996375,
-  "notes": "榜单曲库首发一次铺 500 首（上限 1200）、每周 +120；QQ 扩到热歌/流行指数/飙升三个榜；睡眠定时与恢复出厂改成深色弹窗；分类卡片曲目数改为封面角标；单曲循环图标重画；状态行跟随当前曲目。"
+  "code": 93,
+  "versionName": "2.9.20",
+  "url": "https://github.com/maochuanjin/GuFengCarPlayer/releases/download/v2.9.20/GuFengCarPlayer-2.9.20.apk",
+  "size": 14008666,
+  "notes": "新增「本周热榜」分类：每周补歌时把网易云 / 酷狗 / QQ 三家的在榜条目存成全量快照（本周 566 首，118 首多家同时在榜），首页直接显示 559 首可播，不重复入库，只按本周榜位排序播放，不喜欢的自动剔除；修复快照匹配里去重集合被复用、同 key 命中被全部吃掉的 bug（旧版只显示 2 首）；音源面板把本周榜数量并到「榜单曲库累计」同一行。"
 }
