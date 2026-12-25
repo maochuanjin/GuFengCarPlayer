@@ -1,7 +1,7 @@
 {
-  "code": 95,
-  "versionName": "2.9.22",
-  "url": "https://github.com/maochuanjin/GuFengCarPlayer/releases/download/v2.9.22/GuFengCarPlayer-2.9.22.apk",
-  "size": 13945586,
-  "notes": "全库逐首体检：工具箱手动跑一遍整个曲库，每首歌都真测能不能播（只取 16KB 就断，整库约 5–8 分钟），探不动的先换源换直链、救不回来才剔除；进度实时显示在状态行，每 240 首存一次盘；后台每 7 天自动跑一轮、每次 800 首轮转覆盖全库。探测采样 64KB→16KB，整库体检流量约 70MB。"
+  "code": 96,
+  "versionName": "2.9.23",
+  "url": "https://github.com/maochuanjin/GuFengCarPlayer/releases/download/v2.9.23/GuFengCarPlayer-2.9.23.apk",
+  "size": 14114341,
+  "notes": "国风曲库单独开一条补库通道：从网易云古风歌单（8 个歌单、去重后 850 多首候选）挑歌，逐首换链验体积后入库并直打「古风」标签，把「古风国风」从 128 首铺到 400 首以上；「古风国风」与「最热门 TOP300」进队列后后台把前 150 首直链全部换成新的，切歌不再现场等换链。"
 }
