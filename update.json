@@ -1,7 +1,7 @@
 {
-  "code": 94,
-  "versionName": "2.9.21",
-  "url": "https://github.com/maochuanjin/GuFengCarPlayer/releases/download/v2.9.21/GuFengCarPlayer-2.9.21.apk",
-  "size": 14081305,
-  "notes": "专治播放不流畅：攒 1 秒就起播（原来 2.5 秒），缓冲窗口 20～45 秒；HTTP 超时 15→8 秒、读超时 20→12 秒，死链更快换源；单地址超时就地重试一次不再直接跳过；往后 5 首预换源改并发 3 路，已验证地址开流不探测；当前缓冲稳后后台慢速预换第 6～10 首。"
+  "code": 95,
+  "versionName": "2.9.22",
+  "url": "https://github.com/maochuanjin/GuFengCarPlayer/releases/download/v2.9.22/GuFengCarPlayer-2.9.22.apk",
+  "size": 13945586,
+  "notes": "全库逐首体检：工具箱手动跑一遍整个曲库，每首歌都真测能不能播（只取 16KB 就断，整库约 5–8 分钟），探不动的先换源换直链、救不回来才剔除；进度实时显示在状态行，每 240 首存一次盘；后台每 7 天自动跑一轮、每次 800 首轮转覆盖全库。探测采样 64KB→16KB，整库体检流量约 70MB。"
 }
