@@ -1,7 +1,7 @@
 {
-  "code": 93,
-  "versionName": "2.9.20",
-  "url": "https://github.com/maochuanjin/GuFengCarPlayer/releases/download/v2.9.20/GuFengCarPlayer-2.9.20.apk",
-  "size": 14008666,
-  "notes": "新增「本周热榜」分类：每周补歌时把网易云 / 酷狗 / QQ 三家的在榜条目存成全量快照（本周 566 首，118 首多家同时在榜），首页直接显示 559 首可播，不重复入库，只按本周榜位排序播放，不喜欢的自动剔除；修复快照匹配里去重集合被复用、同 key 命中被全部吃掉的 bug（旧版只显示 2 首）；音源面板把本周榜数量并到「榜单曲库累计」同一行。"
+  "code": 94,
+  "versionName": "2.9.21",
+  "url": "https://github.com/maochuanjin/GuFengCarPlayer/releases/download/v2.9.21/GuFengCarPlayer-2.9.21.apk",
+  "size": 14081305,
+  "notes": "专治播放不流畅：攒 1 秒就起播（原来 2.5 秒），缓冲窗口 20～45 秒；HTTP 超时 15→8 秒、读超时 20→12 秒，死链更快换源；单地址超时就地重试一次不再直接跳过；往后 5 首预换源改并发 3 路，已验证地址开流不探测；当前缓冲稳后后台慢速预换第 6～10 首。"
 }
