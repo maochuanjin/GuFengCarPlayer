@@ -1,7 +1,7 @@
 {
-  "code": 97,
-  "versionName": "2.9.24",
-  "url": "https://github.com/maochuanjin/GuFengCarPlayer/releases/download/v2.9.24/GuFengCarPlayer-2.9.24.apk",
-  "size": 14123752,
-  "notes": "音乐库（yinyueku）升级为 https://www.yinyueku.cn 主域 + 三个备用域名自动回退；工具箱新增「补全歌曲索引」，把全库每首歌的网易云 id+签名都记下来（换链从 3~5 秒降到 0.3 秒），启动时先从补库文件零网络预热身份。"
+  "code": 98,
+  "versionName": "2.9.25",
+  "url": "https://github.com/maochuanjin/GuFengCarPlayer/releases/download/v2.9.25/GuFengCarPlayer-2.9.25.apk",
+  "size": 7813649,
+  "notes": "1) 新增两个独立镜像源：歌曲海 gequhai.com 和无损音乐 flac.music.hi.cn，入口完全不经过原来的音乐库主站，主站抽风/签名过期/域名被墙时照样能把歌接上；搜索也接进镜像站，出结果更快。2) 后台自动补索引（每次启动最多补 960 首），音源面板新增「索引身份」覆盖率。3) 第一个正式签名包：加了 keystore 与 R8 压缩，体积从 14.1MB 降到 7.8MB；因为换了签名，装之前要先卸载旧版。2000"
 }
