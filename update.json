@@ -1,7 +1,7 @@
 {
-  "code": 96,
-  "versionName": "2.9.23",
-  "url": "https://github.com/maochuanjin/GuFengCarPlayer/releases/download/v2.9.23/GuFengCarPlayer-2.9.23.apk",
-  "size": 14114341,
-  "notes": "国风曲库单独开一条补库通道：从网易云古风歌单（8 个歌单、去重后 850 多首候选）挑歌，逐首换链验体积后入库并直打「古风」标签，把「古风国风」从 128 首铺到 400 首以上；「古风国风」与「最热门 TOP300」进队列后后台把前 150 首直链全部换成新的，切歌不再现场等换链。"
+  "code": 97,
+  "versionName": "2.9.24",
+  "url": "https://github.com/maochuanjin/GuFengCarPlayer/releases/download/v2.9.24/GuFengCarPlayer-2.9.24.apk",
+  "size": 14123752,
+  "notes": "音乐库（yinyueku）升级为 https://www.yinyueku.cn 主域 + 三个备用域名自动回退；工具箱新增「补全歌曲索引」，把全库每首歌的网易云 id+签名都记下来（换链从 3~5 秒降到 0.3 秒），启动时先从补库文件零网络预热身份。"
 }
