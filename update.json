@@ -1,7 +1,7 @@
 {
-  "code": 98,
-  "versionName": "2.9.25",
-  "url": "https://github.com/maochuanjin/GuFengCarPlayer/releases/download/v2.9.25/GuFengCarPlayer-2.9.25.apk",
-  "size": 7813649,
-  "notes": "1) 新增两个独立镜像源：歌曲海 gequhai.com 和无损音乐 flac.music.hi.cn，入口完全不经过原来的音乐库主站，主站抽风/签名过期/域名被墙时照样能把歌接上；搜索也接进镜像站，出结果更快。2) 后台自动补索引（每次启动最多补 960 首），音源面板新增「索引身份」覆盖率。3) 第一个正式签名包：加了 keystore 与 R8 压缩，体积从 14.1MB 降到 7.8MB；因为换了签名，装之前要先卸载旧版。"
+  "code": 99,
+  "versionName": "2.9.26",
+  "url": "https://github.com/maochuanjin/GuFengCarPlayer/releases/download/v2.9.26/GuFengCarPlayer-2.9.26.apk",
+  "size": 7902067,
+  "notes": "这一版把上一轮自评列出的改进全部落地：①播放链路自动自测——10 首真实换链 + Range 读 32KB 的用例常驻，单跑一条命令就能验证换源是否还活着；②源失效哨兵——网易云/酷我/镜像/兜底四路各自记录成功失败率，某一路连续崩就写进音源面板并提示；③主界面那个 3788 行的 MainActivity 拆成四块（面板文案、布局适配、搜索弹窗、预热调度），单文件降到 3104 行；④古风从 153 首补到 900 首，改成按歌单来源打标收录；⑤离线缓存改成听到 80% 当场落盘，不用再点喜欢；⑥镜像站解析规则热更新进 endpoints.json（version 6），站点改版不用改代码。单测 85 条全过。正式签名包，装之前请先卸载旧版。"
 }
