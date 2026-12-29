@@ -1,11 +1,11 @@
 {
-  "code": 139,
-  "versionCode": 139,
-  "versionName": "2.9.66",
-  "url": "https://aka.doubaocdn.com/s/KF9VJBQ4V3",
-  "mirrorUrl": "https://aka.doubaocdn.com/s/KF9VJBQ4V3",
-  "size": 7044950,
-  "sha256": "3344c3d997470c1bc03d575a4eb3a0c16a104851c69ed9540e5eaad4de4c2543",
-  "generated": "2026-12-29T11:40:08+0800",
-  "notes": "①应用内更新通道修通：本清单已更新到本版，带 sha256 与字节数；②起播卡死判定 3.5 秒→2.2 秒，拉不动的歌更快换源或跳过；③新增曲库元数据体检脚本，同音/近音错字出报告、别名表一键修正，本版已修 38 首歌手名（含零宽字符与重复写名）。"
+  "code": 140,
+  "versionCode": 140,
+  "versionName": "2.9.67",
+  "url": "https://aka.doubaocdn.com/s/E36cMB2UFI",
+  "mirrorUrl": "https://aka.doubaocdn.com/s/E36cMB2UFI",
+  "size": 7047193,
+  "sha256": "efa1b0fdd7152c8f550fc86ed8b6378e0d2c1f0fba7c318aad4e214770244d42",
+  "generated": "2026-12-29T12:21:04+0800",
+  "notes": "曲名/歌手字段入库和快照载入都做一遍「隐形字符净化」（零宽空格、U+3164、NBSP 等），历史上残留的 4 首脏歌手名彻底清掉，同一首歌不会再被拆成两条。新增「长期无源台账」：连续 3 次拿不到任何地址的歌自动退出随机排队，不再反复卡 2.2 秒再跳歌；你在列表里手动点它仍会照常换源尝试，真播出来了计数自动清零。身份补签额度从每轮 60 首提到 90 首、单次启动 4 轮提到 8 轮，缺 sign 的 500 多首能更快补完。更新清单生成脚本改为从 tools/release_notes.md 读说明、支持 --url 指定直链。"
 }
