@@ -1,7 +1,11 @@
 {
-  "code": 99,
-  "versionName": "2.9.26",
-  "url": "https://github.com/maochuanjin/GuFengCarPlayer/releases/download/v2.9.26/GuFengCarPlayer-2.9.26.apk",
-  "size": 7902067,
-  "notes": "这一版把上一轮自评列出的改进全部落地：①播放链路自动自测——10 首真实换链 + Range 读 32KB 的用例常驻，单跑一条命令就能验证换源是否还活着；②源失效哨兵——网易云/酷我/镜像/兜底四路各自记录成功失败率，某一路连续崩就写进音源面板并提示；③主界面那个 3788 行的 MainActivity 拆成四块（面板文案、布局适配、搜索弹窗、预热调度），单文件降到 3104 行；④古风从 153 首补到 900 首，改成按歌单来源打标收录；⑤离线缓存改成听到 80% 当场落盘，不用再点喜欢；⑥镜像站解析规则热更新进 endpoints.json（version 6），站点改版不用改代码。单测 85 条全过。正式签名包，装之前请先卸载旧版。"
+  "code": 139,
+  "versionCode": 139,
+  "versionName": "2.9.66",
+  "url": "https://aka.doubaocdn.com/s/KF9VJBQ4V3",
+  "mirrorUrl": "https://aka.doubaocdn.com/s/KF9VJBQ4V3",
+  "size": 7044950,
+  "sha256": "3344c3d997470c1bc03d575a4eb3a0c16a104851c69ed9540e5eaad4de4c2543",
+  "generated": "2026-12-29T11:40:08+0800",
+  "notes": "①应用内更新通道修通：本清单已更新到本版，带 sha256 与字节数；②起播卡死判定 3.5 秒→2.2 秒，拉不动的歌更快换源或跳过；③新增曲库元数据体检脚本，同音/近音错字出报告、别名表一键修正，本版已修 38 首歌手名（含零宽字符与重复写名）。"
 }
