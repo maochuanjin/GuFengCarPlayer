@@ -1,11 +1,11 @@
 {
-  "code": 141,
-  "versionCode": 141,
-  "versionName": "2.9.68",
-  "url": "https://aka.doubaocdn.com/s/DCKXrMpVJw",
-  "mirrorUrl": "https://aka.doubaocdn.com/s/DCKXrMpVJw",
-  "size": 7047242,
-  "sha256": "9d61b760bedf9cf9e894f6ad1cb4e00568aa2d7e7d8f70272bc6ec9f54b6f844",
-  "generated": "2026-12-29T12:45:12+0800",
-  "notes": "曲名/歌手字段入库和快照载入都做一遍「隐形字符净化」（零宽空格、U+3164、NBSP 等），历史上残留的脏歌手名彻底清掉，同一首歌不会再被拆成两条。新增「长期无源台账」：连续 3 次拿不到任何地址的歌自动退出随机排队，不再反复卡 2.2 秒再跳歌；在列表里手动点它仍会照常换源尝试，真播出来了计数自动清零。修复「纠正脏身份时把本来能用的 sign 一起洗掉」的缺陷（实测一次启动丢了 257 个 sign，这批歌每次都要按名重搜），现在身份库缺 sign 时保留曲库原有的 sign 并回写身份库。身份补签额度调到每轮 70 首、单次启动 6 轮，缺 sign 的歌更快补完。更新清单生成脚本改为从 tools/release_notes.md 读说明、支持 --url 指定直链。"
+  "code": 142,
+  "versionCode": 142,
+  "versionName": "2.9.69",
+  "url": "https://aka.doubaocdn.com/s/EOOA4sFdmg",
+  "mirrorUrl": "https://aka.doubaocdn.com/s/EOOA4sFdmg",
+  "size": 7047313,
+  "sha256": "4d0b376a3a7a3af2b5d3c22f7a2b9ff53e5dab04d5c8c1d9cc0cb0a1e0e0f4b1",
+  "generated": "2026-12-29T13:02:00+0800",
+  "notes": "曲名/歌手字段入库和快照载入都做一遍「隐形字符净化」（零宽空格、U+3164、NBSP 等），历史上残留的脏歌手名清掉，同一首歌不会再被拆成两条。新增「长期无源台账」：连续 3 次拿不到任何地址的歌自动退出随机排队，不再反复卡 2.2 秒再跳歌；在列表里手动点它仍会照常换源尝试，真播出来了计数自动清零。修复「纠正脏身份时把本来能用的 sign 一起洗掉」的缺陷（实测一次启动丢了 257 个 sign），身份库缺 sign 时保留曲库原有 sign 并回写。补签与长效换链、全库体检改成排队串行（三路并发时本机模拟器掉到 3 帧、还崩过一次），单次查询超时收到 3.5 秒。更新清单生成脚本改为从 tools/release_notes.md 读说明、支持 --url 指定直链。"
 }
