@@ -1,12 +1,12 @@
 {
-  "code": 167,
-  "versionCode": 167,
-  "versionName": "2.9.94",
-  "url": "https://aka.doubaocdn.com/s/H77R5wHjbr",
-  "mirrorUrl": "https://aka.doubaocdn.com/s/H77R5wHjbr",
-  "size": 7112653,
-  "sha256": "16e7af4cd4d0a1be5fe428f498a84d2635caa7c6c26df0aaf003f0c669d1819a",
-  "generated": "2026-12-30T19:52:00+0800",
-  "notes": "2.9.94 这一版几乎没加新功能，把最该还的债还了：一、MainActivity 从 3631 行拆成 5 个文件（界面面板 / 曲库流程 / 播放流程 / 歌词 / 搜索，单个文件都在 1200 行以内，主类只剩 950 行），行为一行没改（机械搬代码、只把 private 改成 internal），以后改播放或曲库逻辑不用在三四千行的大文件里翻；二、13 项界面现场状态（播放模式、队列来源、翻到第几页、当前页签、窗口宽高、强调色等）搬进 MainViewModel，转屏或进程内重建不再靠 prefs 反推；三、新增换源失败矩阵单测 11 个：空响应 / 非 JSON / 风控页、QQ 101404 各档 purl 全空、绿钻只有 M800 出整曲、非会员只剩 RS02 三十秒试听、镜像站 403/429/430 错误码、isPlayable 垃圾串判定、酷狗会员曲排后面，全仓单测 114 个全绿。模拟器实测：启动续播、切歌、歌词跟唱、队列分页与长按移除、音效面板、搜索补歌、首页分类、喜欢加入都正常，无崩溃、无 ANR。",
+  "code": 169,
+  "versionCode": 169,
+  "versionName": "2.9.96",
+  "url": "https://aka.doubaocdn.com/s/VwipkZlVOD",
+  "mirrorUrl": "https://aka.doubaocdn.com/s/VwipkZlVOD",
+  "size": 7118922,
+  "sha256": "d37805a790c60ae6f7eb95b5e2bf0353a9def373c3c80c41265f5339ad565e92",
+  "generated": "2026-12-30T20:55:00+0800",
+  "notes": "2.9.96 把上两轮体检出来的欠账一次还完（含未单独发版的 2.9.95）。一、性能：播放器事件原来每个都触发全量刷新，缓冲期一次连发几十个事件就把封面、主题色、队列对齐全跑一遍，现在合并成同一帧只刷一次；心跳在暂停时从 300ms 降到 1 秒（播放仍 300ms），实测播放中占 CPU 41%、暂停 3.5%。二、失败可见：换不到链、连续拉不到数据、只拿到 30 秒试听，统一写进 kept 跳过记录（最多 60 首、原子写盘），工具箱新增「跳过记录」可看原因和时间、点一首重试、清空；队列里跳过的歌标红，一眼看出哪几首没出声。三、播放状态收口：新增 PlaybackController，把「在不在播/第几首/位置/缓冲」收敛成一份 StateFlow 快照（位置按整秒量化，避免每帧重发），心跳间隔也由它算，界面不再各自摸 MediaController；队列页码、页签、播放模式等现场额外存进 Bundle，被系统回收后能还原。四、工程化：tools/bump.py 一条命令改 versionCode/versionName 并生成 update.json，杜绝手抄版本号；仓库新增 verify-update-json 工作流，校验字段/ sha256 / 大小 / versionCode 只涨不跌 / 下载地址字节数一致。五、结构：Toolbox 再拆出 ToolboxSupport（QQ 探针、音源统计、缓存管理、诊断导出、崩溃记录、备份恢复、睡眠定时、恢复出厂），主菜单文件从 807 行降到 405 行；取流调度规则抽成纯函数 SourceDecide（台账永远第一、关掉自动排序就用声明顺序、第二轮只跑声明过的源）。六、测试：单测 131 个全绿（新增 PlaybackController 6 个、SourceDecide 5 个），并新增 instrumentation 冒烟 3 条，已在模拟器实跑通过（装得上、起得来、切歌与点队列不崩）。",
   "notesUrl": ""
 }
