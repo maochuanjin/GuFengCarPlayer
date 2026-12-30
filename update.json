@@ -1,12 +1,12 @@
 {
-  "code": 169,
-  "versionCode": 169,
-  "versionName": "2.9.96",
-  "url": "https://aka.doubaocdn.com/s/VwipkZlVOD",
-  "mirrorUrl": "https://aka.doubaocdn.com/s/VwipkZlVOD",
-  "size": 7118922,
-  "sha256": "d37805a790c60ae6f7eb95b5e2bf0353a9def373c3c80c41265f5339ad565e92",
-  "generated": "2026-12-30T20:55:00+0800",
-  "notes": "2.9.96 把上两轮体检出来的欠账一次还完（含未单独发版的 2.9.95）。一、性能：播放器事件原来每个都触发全量刷新，缓冲期一次连发几十个事件就把封面、主题色、队列对齐全跑一遍，现在合并成同一帧只刷一次；心跳在暂停时从 300ms 降到 1 秒（播放仍 300ms），实测播放中占 CPU 41%、暂停 3.5%。二、失败可见：换不到链、连续拉不到数据、只拿到 30 秒试听，统一写进 kept 跳过记录（最多 60 首、原子写盘），工具箱新增「跳过记录」可看原因和时间、点一首重试、清空；队列里跳过的歌标红，一眼看出哪几首没出声。三、播放状态收口：新增 PlaybackController，把「在不在播/第几首/位置/缓冲」收敛成一份 StateFlow 快照（位置按整秒量化，避免每帧重发），心跳间隔也由它算，界面不再各自摸 MediaController；队列页码、页签、播放模式等现场额外存进 Bundle，被系统回收后能还原。四、工程化：tools/bump.py 一条命令改 versionCode/versionName 并生成 update.json，杜绝手抄版本号；仓库新增 verify-update-json 工作流，校验字段/ sha256 / 大小 / versionCode 只涨不跌 / 下载地址字节数一致。五、结构：Toolbox 再拆出 ToolboxSupport（QQ 探针、音源统计、缓存管理、诊断导出、崩溃记录、备份恢复、睡眠定时、恢复出厂），主菜单文件从 807 行降到 405 行；取流调度规则抽成纯函数 SourceDecide（台账永远第一、关掉自动排序就用声明顺序、第二轮只跑声明过的源）。六、测试：单测 131 个全绿（新增 PlaybackController 6 个、SourceDecide 5 个），并新增 instrumentation 冒烟 3 条，已在模拟器实跑通过（装得上、起得来、切歌与点队列不崩）。",
+  "code": 170,
+  "versionCode": 170,
+  "versionName": "2.9.97",
+  "url": "https://aka.doubaocdn.com/s/ecGXiXYEkL",
+  "mirrorUrl": "https://aka.doubaocdn.com/s/ecGXiXYEkL",
+  "size": 7122379,
+  "sha256": "c877e9be37ce7533c976eca664b3717b1dbecffea52cba85f4df96e149d83986",
+  "generated": "2026-12-30T22:30:00+0800",
+  "notes": "2.9.97 按上一轮评审的推荐顺序做掉前三项。一、升级链路三道闸（P0）：以前下载完只判断「大于 1MB」就当成功，现在落盘先算 SHA-256 与清单比对、再比对字节数（容差 1KB），两道都过才允许安装；拉安装器之前还会核对包名是否 com.gufeng.carplayer、包内 versionCode 是否等于清单声明值且必须大于当前版本（防降级）、签名是否与已装应用属于同一发布者，任一不过就删包并提示「升级包校验没通过」，不再把不明文件塞进系统安装器。update.json 里的 sha256 从此是真在用的字段。本地 U 盘包没有摘要，则只走包名/版本/签名。二、明文流量收紧（P1）：去掉全局 usesCleartextTraffic=true，改为 network_security_config 默认禁明文，只给 4 个历史遗留的 http 兜底源开白名单（yinyueku.cn、search.kuwo.cn、mobilecdn.kugou.com、media.store.kugou.com），其余站点一律必须 https，地图、更新下载、接口调用不受影响，实测连续切歌无一条 CLEARTEXT 拦截。三、失败策略抽纯函数（P1）：把卡死容忍时长（身份地址双倍）、连错第几首换本地缓存队列（6 首）、第几首放弃暂停（9 首之后）、出声看门狗四个前提抽成 FailurePolicy，并接回播放流程；新增 19 个单测覆盖阈值与边界，单测总数 131→150 全绿。模拟器实装 2.9.97 复测：起播、自动连播、连点三次切歌均正常出声，无崩溃、无 ANR、无明文拦截日志。",
   "notesUrl": ""
 }
