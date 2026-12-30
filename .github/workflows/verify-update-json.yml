@@ -1,0 +1,68 @@
+name: verify-update-json
+
+# 仓库里只有 update.json / release / tools（源码不在这个仓库，Actions 编不出 APK），
+# 所以 CI 能守住的是「发版清单本身」：字段齐全、sha256/size 合法、versionCode 只涨不跌、
+# 下载地址真的能下到同样字节数的包。手抄错一个字符这里就红，不用等用户装不上才发现。
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'update.json'
+  pull_request:
+    paths:
+      - 'update.json'
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check update.json schema
+        run: |
+          set -e
+          python3 - <<'PY'
+          import json, re, sys
+          d = json.load(open("update.json", encoding="utf-8"))
+          for k in ("versionCode", "versionName", "url", "size", "sha256"):
+              if k not in d:
+                  sys.exit(f"缺字段 {k}")
+          assert isinstance(d["versionCode"], int) and d["versionCode"] > 0, "versionCode 必须是正整数"
+          assert re.fullmatch(r"\d+\.\d+\.\d+", d["versionName"]), "versionName 必须是 x.y.z"
+          assert isinstance(d["size"], int) and d["size"] > 1_000_000, "size 不像 APK 大小"
+          assert re.fullmatch(r"[0-9a-f]{64}", d["sha256"]), "sha256 必须是 64 位小写十六进制"
+          assert d["url"].startswith("https://"), "url 必须 https"
+          print("update.json OK:", d["versionCode"], d["versionName"], d["size"])
+          PY
+
+      - name: versionCode must never go backwards
+        run: |
+          set -e
+          python3 - <<'PY'
+          import json, subprocess, sys
+          def load(rev):
+              try:
+                  raw = subprocess.check_output(
+                      ["git", "show", f"{rev}:update.json"], stderr=subprocess.DEVNULL).decode()
+                  return json.loads(raw)["versionCode"]
+              except Exception:
+                  return None
+          now = json.load(open("update.json", encoding="utf-8"))["versionCode"]
+          prev = load("HEAD~1")
+          print(f"上一版 {prev} → 本次 {now}")
+          if prev is not None and now <= prev:
+              sys.exit(f"versionCode 不能回退或重复：{prev} → {now}")
+          PY
+
+      - name: download url must be reachable and match size
+        run: |
+          set -e
+          URL=$(python3 -c "import json;print(json.load(open('update.json'))['url'])")
+          SIZE=$(python3 -c "import json;print(json.load(open('update.json'))['size'])")
+          curl -fsSL --retry 3 --retry-delay 2 -o /tmp/app.apk "$URL"
+          ACTUAL=$(stat -c %s /tmp/app.apk)
+          echo "声明 $SIZE / 实际 $ACTUAL"
+          test "$SIZE" = "$ACTUAL"
