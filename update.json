@@ -1,11 +1,11 @@
 {
-  "code": 161,
-  "versionCode": 161,
-  "versionName": "2.9.88",
-  "url": "https://aka.doubaocdn.com/s/LRHdYD0ViZ",
-  "mirrorUrl": "https://aka.doubaocdn.com/s/LRHdYD0ViZ",
-  "size": 7092804,
-  "sha256": "bf58d31e306a67c885f4271d5e4d695e8689f027c038986cf0d3046a2db22be1",
-  "generated": "2026-12-30T14:00:00+0800",
-  "notes": "2.9.88 按绿钻账号实测重定 QQ 换链：会员账号只有 M800(320k mp3) 出 purl，其余档与 RS02 全 101404；非会员反过来只有 ogg 等档与 RS02 能出。改成一套档位（M800→O600→M500→O400→C600→RS02）塞进同一次 UrlGetVkey，一次往返判完整曲与试听，命中顺序仍 320k 优先，比旧版少一次请求。试听缓存收紧到 10 分钟，且已知绿钻时不再复用旧试听缓存。会员状态自动探测并显示：绿钻生效·320k 整曲 / 只剩 30 秒试听。重新粘贴 Cookie 会清空旧直链与旧会员结论。"
+  "code": 163,
+  "versionCode": 163,
+  "versionName": "2.9.90",
+  "url": "https://aka.doubaocdn.com/s/8WVXRylrag",
+  "mirrorUrl": "https://aka.doubaocdn.com/s/8WVXRylrag",
+  "size": 7094810,
+  "sha256": "f68eed41b14f7908f5e16bdccdd77db85d89ec204c2cf81519faef170891d4eb",
+  "generated": "2026-12-30T14:50:00+0800",
+  "notes": "2.9.90 补了 2.9.88/89 留下的短板：①启动不再把 30 秒试听(ch&#121;...)当命中，只当弱命中先收着，继续找整曲，整曲全空才回落试听，且弱命中不写台账、不计成功率；②Q&#81;音乐开始尊重音质档位（流畅→128k、普通→192k、高品→320k、无损→flac 优先），只在能出链的档位之间调顺序；③搜索空结果做 10 分钟负缓存，不再每首都白搜一次；④歌名带 (Live)/伴奏 尾巴时先剥后缀再搜一遍；⑤“QQ 出链自检”改为强行实时换链（不看缓存），首条直接显示 Content-Range 总长（2048B / 10MB），一眼分整曲与试听；⑥台账里若存着会员生效前的试听链，探测到绿钻后自动作废重换。"
 }
