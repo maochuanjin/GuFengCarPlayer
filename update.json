@@ -1,12 +1,12 @@
 {
-  "code": 171,
-  "versionCode": 171,
-  "versionName": "2.9.98",
-  "url": "https://aka.doubaocdn.com/s/tLhhM2wk0n",
-  "mirrorUrl": "https://aka.doubaocdn.com/s/tLhhM2wk0n",
-  "size": 7100245,
-  "sha256": "e7d167da5721c748b40bcc3841c734e43415fa7b6d4ede4bd1448d4be226f473",
-  "generated": "2026-12-30T23:30:00+0800",
-  "notes": "2.9.98 做掉上一轮评审顺序里的第四、第五项。四、HTTP 薄封装收口：以前全工程 46 处各自手写 connectTimeout/readTimeout，UA 有三个版本（GuFengCarPlayer/2.3、1.5、1.0），Referer 与 Cookie 各拼各的，data/MusicSource.kt 里还留着一个和模块同名冲突的 object Http。现在统一走 data/Http.kt：UA 固定 3.0，默认 8 秒超时，按域名给预算（QQ 与酷狗酷我 6 秒、网易云与镜像 8 秒、GitHub 与豆包 CDN 10 秒），统一处理 POST 表单与 JSON、Range 探针、非 2xx 读错误正文、超时与异常归类，响应体上限 8MB；网易云、酷狗、酷我、QQ、镜像、更新下载、封面、歌词、探针、榜单刷新全部迁完，手写超时从 46 处降到 4 处（只剩断点续传下载与带进度的更新下载这两个真流式场景）。新增 HttpTest 8 条单测（域名预算表、Range 头边界、状态码判定、响应标志位），单测总数 150 升至 158 全绿。五、体积与弹窗：proguard 原来那条 -keep class com.gufeng.carplayer.** { *; } 连优化一起关掉，剔除日志的规则根本没生效，改成 -keep,allowoptimization 之后才真正生效，只剔 v/d/i 保留 w/e；dexdump 统计 Log.d 引用从 2.9.97 的 263 处降到 1 处，Log.w 保留 167 处；APK 由 7122379 字节降到 7100245 字节（-22134）。工具箱、最近播放、跳过记录这三个在代码里 addView 拼出来的弹窗改成 res/layout/dialog_shell.xml 加 ui/DialogShell.kt 的统一样式外壳（标题 20sp、副标题 12sp、配色逐字保留），视图有了固定 id。过程中修掉两个自己造出来的回归：一是列表容器默认 gone 而调用方没显式打开，弹窗只剩标题和关闭、一个功能行都不显示；二是整行只有标题可点、手指落在说明文字上没反应，现在改成标题加说明整块可点，并且去掉列表的固定高度、只保留外层一条滚动，跳到最底部时清空记录与关闭按钮都在眼前，不用再单独滑一次。模拟器 2.9.98 实装复测：开局起播正常、随机连播到第 3 首仍在走，工具箱全部功能行可见可滚，跳到记录与最近播放两个弹窗都能打开且内容完整，logcat 无崩溃、无 ANR、无明文拦截。",
+  "code": 172,
+  "versionCode": 172,
+  "versionName": "2.9.99",
+  "url": "https://aka.doubaocdn.com/s/zyyvlwVM66",
+  "mirrorUrl": "https://aka.doubaocdn.com/s/zyyvlwVM66",
+  "size": 7097126,
+  "sha256": "4acf6c9555e1cf6bb806e404b55e224fbe0432a861cfd90b3386227da49b7a3b",
+  "generated": "2026-12-30T23:55:00+0800",
+  "notes": "2.9.99 把剩下在代码里拼的弹窗全部收口到同一个外壳。上一版只迁了工具箱、最近播放、跳过记录三个，这次补上五个：QQ 音乐 Cookie（说明 + 输入框 + 保存并启用 / 清除 + 关闭）、QQ 出链自检报告、音源成功率（平台台账 + 域名级源健康 + 周检结果）、离线缓存（标题带文件数与体积，每行带删除按钮，删完当场重画）、崩溃记录（等宽字堆栈 + 复制全文 / 导出到文件 / 清空 三个操作）；睡眠定时和恢复出厂设置这两处原先用系统 Material 弹窗，也换成同一外壳，睡眠定时的六个选项变成「选项 + 说明」两行一组、整行可点。为此给外壳补了 body（长正文、等宽、可选中）、line（统计小字）、input（粘 Cookie 的多行输入框）、itemWithAction（左内容右删除）、clearList（动态重画）和 show(widthFactor, heightFactor)（长内容锁屏高 88%、弹窗内滚动），操作项从单个 TextView 换成一列，支持一次挂多个；原来的行点区与单层滚动保持不变。顺带交代一句上一版回复里的口误：音效面板、搜索框、更新提示其实一直是 dialog_fx / dialog_search / dialog_update 三个布局，不是代码拼的，这次没有动。APK 7097126 字节，比 2.9.98 少 3119 字节（删掉五份重复的弹窗样板与无用 import）；单测 158 条仍全绿。模拟器 2.9.99 实装逐项点验：QQ Cookie 弹窗输入框与两个操作都在、音源成功率整页可读、崩溃记录三个操作与等宽堆栈正常、离线缓存的删除按钮点下去当场重画成「1 个文件 · 3 MB」且播放未中断（顺带连播到第 4 首）、睡眠定时六选项均可点，logcat 无崩溃、无 ANR、无明文拦截。",
   "notesUrl": ""
 }
