@@ -1,11 +1,11 @@
 {
-  "code": 160,
-  "versionCode": 160,
-  "versionName": "2.9.87",
-  "url": "https://aka.doubaocdn.com/s/VPmDFX1vkl",
-  "mirrorUrl": "https://aka.doubaocdn.com/s/VPmDFX1vkl",
-  "size": 7092401,
-  "sha256": "5a689e9c3822e4d1a7db2e5b11ed7abbafc44fa71ab913968d111d1d6a3938d8",
-  "generated": "2026-12-30T13:35:00+0800",
-  "notes": "2.9.87 打通 QQ 音乐真实出链：换链改走 music.vkey.GetVkey/UrlGetVkey + isure CDN，免费曲整曲能出（ogg/mp3 按码率挑第一条有 purl 的）；非绿钻账号整曲被 104003/101404 挡住的歌改用 RS02 30 秒试听兜底（result=0 恒有 purl），状态与日志会标「试听30秒」。工具箱新增「QQ 出链自检」：一趟跑完 搜索→media_mid→vkey→CDN 取字节，直接给 206/字节数/码率。四平台自检的 QQ 一行补了 Cookie + Referer（缺 Referer 会被 c.y.qq.com 回「禁止跨域访问」），现在显示 OK。"
+  "code": 161,
+  "versionCode": 161,
+  "versionName": "2.9.88",
+  "url": "https://aka.doubaocdn.com/s/LRHdYD0ViZ",
+  "mirrorUrl": "https://aka.doubaocdn.com/s/LRHdYD0ViZ",
+  "size": 7092804,
+  "sha256": "bf58d31e306a67c885f4271d5e4d695e8689f027c038986cf0d3046a2db22be1",
+  "generated": "2026-12-30T14:00:00+0800",
+  "notes": "2.9.88 按绿钻账号实测重定 QQ 换链：会员账号只有 M800(320k mp3) 出 purl，其余档与 RS02 全 101404；非会员反过来只有 ogg 等档与 RS02 能出。改成一套档位（M800→O600→M500→O400→C600→RS02）塞进同一次 UrlGetVkey，一次往返判完整曲与试听，命中顺序仍 320k 优先，比旧版少一次请求。试听缓存收紧到 10 分钟，且已知绿钻时不再复用旧试听缓存。会员状态自动探测并显示：绿钻生效·320k 整曲 / 只剩 30 秒试听。重新粘贴 Cookie 会清空旧直链与旧会员结论。"
 }
