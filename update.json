@@ -1,12 +1,12 @@
 {
-  "code": 170,
-  "versionCode": 170,
-  "versionName": "2.9.97",
-  "url": "https://aka.doubaocdn.com/s/ecGXiXYEkL",
-  "mirrorUrl": "https://aka.doubaocdn.com/s/ecGXiXYEkL",
-  "size": 7122379,
-  "sha256": "c877e9be37ce7533c976eca664b3717b1dbecffea52cba85f4df96e149d83986",
-  "generated": "2026-12-30T22:30:00+0800",
-  "notes": "2.9.97 按上一轮评审的推荐顺序做掉前三项。一、升级链路三道闸（P0）：以前下载完只判断「大于 1MB」就当成功，现在落盘先算 SHA-256 与清单比对、再比对字节数（容差 1KB），两道都过才允许安装；拉安装器之前还会核对包名是否 com.gufeng.carplayer、包内 versionCode 是否等于清单声明值且必须大于当前版本（防降级）、签名是否与已装应用属于同一发布者，任一不过就删包并提示「升级包校验没通过」，不再把不明文件塞进系统安装器。update.json 里的 sha256 从此是真在用的字段。本地 U 盘包没有摘要，则只走包名/版本/签名。二、明文流量收紧（P1）：去掉全局 usesCleartextTraffic=true，改为 network_security_config 默认禁明文，只给 4 个历史遗留的 http 兜底源开白名单（yinyueku.cn、search.kuwo.cn、mobilecdn.kugou.com、media.store.kugou.com），其余站点一律必须 https，地图、更新下载、接口调用不受影响，实测连续切歌无一条 CLEARTEXT 拦截。三、失败策略抽纯函数（P1）：把卡死容忍时长（身份地址双倍）、连错第几首换本地缓存队列（6 首）、第几首放弃暂停（9 首之后）、出声看门狗四个前提抽成 FailurePolicy，并接回播放流程；新增 19 个单测覆盖阈值与边界，单测总数 131→150 全绿。模拟器实装 2.9.97 复测：起播、自动连播、连点三次切歌均正常出声，无崩溃、无 ANR、无明文拦截日志。",
+  "code": 171,
+  "versionCode": 171,
+  "versionName": "2.9.98",
+  "url": "https://aka.doubaocdn.com/s/tLhhM2wk0n",
+  "mirrorUrl": "https://aka.doubaocdn.com/s/tLhhM2wk0n",
+  "size": 7100245,
+  "sha256": "e7d167da5721c748b40bcc3841c734e43415fa7b6d4ede4bd1448d4be226f473",
+  "generated": "2026-12-30T23:30:00+0800",
+  "notes": "2.9.98 做掉上一轮评审顺序里的第四、第五项。四、HTTP 薄封装收口：以前全工程 46 处各自手写 connectTimeout/readTimeout，UA 有三个版本（GuFengCarPlayer/2.3、1.5、1.0），Referer 与 Cookie 各拼各的，data/MusicSource.kt 里还留着一个和模块同名冲突的 object Http。现在统一走 data/Http.kt：UA 固定 3.0，默认 8 秒超时，按域名给预算（QQ 与酷狗酷我 6 秒、网易云与镜像 8 秒、GitHub 与豆包 CDN 10 秒），统一处理 POST 表单与 JSON、Range 探针、非 2xx 读错误正文、超时与异常归类，响应体上限 8MB；网易云、酷狗、酷我、QQ、镜像、更新下载、封面、歌词、探针、榜单刷新全部迁完，手写超时从 46 处降到 4 处（只剩断点续传下载与带进度的更新下载这两个真流式场景）。新增 HttpTest 8 条单测（域名预算表、Range 头边界、状态码判定、响应标志位），单测总数 150 升至 158 全绿。五、体积与弹窗：proguard 原来那条 -keep class com.gufeng.carplayer.** { *; } 连优化一起关掉，剔除日志的规则根本没生效，改成 -keep,allowoptimization 之后才真正生效，只剔 v/d/i 保留 w/e；dexdump 统计 Log.d 引用从 2.9.97 的 263 处降到 1 处，Log.w 保留 167 处；APK 由 7122379 字节降到 7100245 字节（-22134）。工具箱、最近播放、跳过记录这三个在代码里 addView 拼出来的弹窗改成 res/layout/dialog_shell.xml 加 ui/DialogShell.kt 的统一样式外壳（标题 20sp、副标题 12sp、配色逐字保留），视图有了固定 id。过程中修掉两个自己造出来的回归：一是列表容器默认 gone 而调用方没显式打开，弹窗只剩标题和关闭、一个功能行都不显示；二是整行只有标题可点、手指落在说明文字上没反应，现在改成标题加说明整块可点，并且去掉列表的固定高度、只保留外层一条滚动，跳到最底部时清空记录与关闭按钮都在眼前，不用再单独滑一次。模拟器 2.9.98 实装复测：开局起播正常、随机连播到第 3 首仍在走，工具箱全部功能行可见可滚，跳到记录与最近播放两个弹窗都能打开且内容完整，logcat 无崩溃、无 ANR、无明文拦截。",
   "notesUrl": ""
 }
