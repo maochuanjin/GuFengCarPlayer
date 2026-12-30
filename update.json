@@ -1,11 +1,11 @@
 {
-  "code": 155,
-  "versionCode": 155,
-  "versionName": "2.9.82",
-  "url": "https://aka.doubaocdn.com/s/K4zHSFoV2W",
-  "mirrorUrl": "https://aka.doubaocdn.com/s/K4zHSFoV2W",
-  "size": 7087728,
-  "sha256": "97b3030da893761c61c297eeb8576f82cc98aa9e5ffe66108150e1783acf18ab",
-  "generated": "2026-12-30T12:22:00+0800",
-  "notes": "2.9.82 再省两处：1) 「已试过、没搜到身份」的歌原来只记在内存，每重启 App 就把一百来首原样重搜一遍（每首 3~5 秒、一轮约两分钟流量）。现在落盘记 7 天，重启不重试，过期自动清理；2) 起播成功后的状态行不再只写「231 首队列」，统一回「正在播放 · 《歌》— 歌手 · 第 n/N 首 · 模式 · 源 平台 耗时」。前面 2.9.80/2.9.81 的「源+耗时跟曲目显示」与「补身份收工后还原状态行」一并生效。"
+  "code": 156,
+  "versionCode": 156,
+  "versionName": "2.9.83",
+  "url": "https://aka.doubaocdn.com/s/mHKG7Vso6D",
+  "mirrorUrl": "https://aka.doubaocdn.com/s/mHKG7Vso6D",
+  "size": 7088018,
+  "sha256": "c470cf38e0d6a12c48ea187ee8557cec04e9ad3f8966d04eb441c196732ba2b3",
+  "generated": "2026-12-30T12:30:00+0800",
+  "notes": "2.9.83 把「源 + 耗时」真正做成能看见：之前换源比起播晚一步，状态行在换源前就刷成「正在播放」了，所以那一行永远看不到源。现在换源命中后补刷一次状态行，并按歌名认定这一首，底部稳定显示「正在播放 · 《歌》— 歌手 · 第 n/N 首 · 模式 · 源 网易云 · 657ms」。实测：连切多首，状态行随每首刷新，链路耗时 488~2179ms 逐首可见。"
 }
