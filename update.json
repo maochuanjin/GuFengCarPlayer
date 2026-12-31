@@ -1,12 +1,12 @@
 {
-  "code": 174,
-  "versionCode": 174,
-  "versionName": "2.9.101",
-  "url": "https://aka.doubaocdn.com/s/UVBCGqHdoH",
-  "mirrorUrl": "https://aka.doubaocdn.com/s/UVBCGqHdoH",
-  "size": 7142737,
-  "sha256": "87832b1670d118e7075257e9b555dacfe164261456acf079a74218a6303b0be9",
-  "generated": "2026-12-31T08:50:00+0800",
-  "notes": "2.9.101 这一版几乎全在「质量地基」上，界面上看不出多少变化，但把上一轮评审里最能反噬的三件事做掉了。一、instrumentation 冒烟终于跑起来了：以前一直空返回、连进程都不进前台，这次定位到两个原因并都修了——一是拿 release 包当被测包（不可调试的包跑不了测试），二是 Application.onCreate 里 10 步初始化裸串在主线程、任何一步卡住整机就停在「建完 Application、界面没出来」。现在启动期一步一兜底、每步单独计时（超过 200ms 落日志，失败只记不中断，最坏是某个源不可用而不是整个 App 起不来），实测 6 条冒烟全绿（OK 6 tests，含长按进工具箱、点说明文字有反应、恢复出厂必须有「按住 3 秒」）。二、把报错处置的判据从 1200 行的 UI 流程里搬出来：原来「是不是断网」「是不是这条源坏了」「该不该抢先换链」「换链失败后是留住还是跳过」四组判断混在换源、换队列、暂停的协程里，改一个错误码没人说得清影响了哪条分支；现在都收口进 FailurePolicy 纯函数，并给它们补了 4 条单测（单测总数 158→162）。三、工具箱两个文件的界面文字搬进 strings.xml：搬了 97 条（弹窗标题、说明、按钮、行说明），以后改文案不用在 Kotlin 里翻 8 个文件，也不会出现同一个意思两种写法；顺带把上一版实测到的两句文案口径统一了。另外修了两条冒烟自己的毛病：长按前先关掉上一条用例遗留的弹窗（否则长按落在弹窗上），以及点「最后一行说明文字」时先把列表滚到底、把点击点夹在可视区内（否则会点到列表外面误红）。APK 7142737 字节（+43067，来自新增字符串资源与启动兜底代码）；单测 162 条（2 条 skip，0 失败）；instrumentation 6/6 通过。模拟器 2.9.101 实装：首页正常起播（第 1/233 首），工具箱 15 行全部正常，恢复出厂弹窗两个入口与按住 3 秒提示都在，无资源 ID 泄漏。",
+  "code": 175,
+  "versionCode": 175,
+  "versionName": "2.9.102",
+  "url": "https://aka.doubaocdn.com/s/9rluHVgJBj",
+  "mirrorUrl": "https://aka.doubaocdn.com/s/9rluHVgJBj",
+  "size": 7133348,
+  "sha256": "500d7bc5697029e7d42dabb7c4d7c209b6a6a4d874220a33d89371baaa8a226b",
+  "generated": "2026-12-31T16:40:00+0800",
+  "notes": "2.9.102 是把上一轮评审的 P0 五条一口气做完的版本，界面上几乎没变，变的全是「出事时能不能查、能不能拦住」。一、lint 门禁进构建：之前 lint 只是随手跑，这次 :app:lintRelease 设成 abortOnError，首跑直接红——45 errors（33 条 media3 @UnstableApi 的 UnsafeOptInUsageError + 12 条 NewApi）。NewApi 全部改成 API 23 能用的写法而不是压制：HashMap.putIfAbsent → containsKey 判断、URLConnection.getContentLengthLong → 自己读 Content-Length 头、registerDefaultNetworkCallback → 低于 24 走 registerNetworkCallback(NetworkRequest)、ICU Transliterator 收口到一个带 SDK_INT 判断的 helper。现在 lint 0 error（108 warning 保留为提示）。二、主代码 !! 清零：真实 8 处（StreamResolver 6、UpdateManager 1、MainPanelsUi 1、PlaybackService 数据源装配 1），全部改成提前 return 或空安全分支，grep 结果只剩注释里的 2 处。三、内存与缓存自适应：TrackCache 的 900MB 从硬上限改成天花板，实际按设备可用空间的 1/8 收窄；App.onTrimMemory 在 RUNNING_LOW 以上时清封面内存缓存并把磁盘缓存压到 2/3，保留当前曲不被淘汰；工程根两个 780MB 的 java_pid*.hprof 已挪出仓库目录。四、R8 mapping 归档 + 还原工具：release 的 mapping.txt（25MB）由 CI 作为 artifact 长期保存，新增 tools/retrace.sh，一条命令把线上混淆堆栈还原成类名行号，已用假堆栈冒烟通过。五、targetSdk/compileSdk 升到 35（AGP 8.5.2→8.6.1，build-tools 固定 34.0.0），并补了 edge-to-edge 的 insets 安全垫，系统栏隐藏时 insets 为 0 无副作用。CI 也重写了：test job 跑单测 + lint 门禁 + 出包 + always 上传 mapping 与报告，新增 instrument job 在 GitHub 的 KVM 模拟器上跑 connectedDebugAndroidTest。APK 7133348 字节（比上版小 939 个字节，主要来自删掉的 !! 分支与新增 helper）；单测 162 条（2 skip，0 失败）；instrumentation 在本机车机 AVD 6/6 通过（OK 6 tests，231.978s）。模拟器实装：首页正常出界面、点播放后第 2/240 首《去年夏天》正常出声且进度走到 00:05/05:46，音效·音质面板 12 档 + 强度 + 音质选项齐全。",
   "notesUrl": ""
 }
