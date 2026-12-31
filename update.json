@@ -1,12 +1,11 @@
 {
-  "code": 175,
-  "versionCode": 175,
-  "versionName": "2.9.102",
-  "url": "https://aka.doubaocdn.com/s/9rluHVgJBj",
-  "mirrorUrl": "https://aka.doubaocdn.com/s/9rluHVgJBj",
-  "size": 7133348,
-  "sha256": "500d7bc5697029e7d42dabb7c4d7c209b6a6a4d874220a33d89371baaa8a226b",
-  "generated": "2026-12-31T16:40:00+0800",
-  "notes": "2.9.102 是把上一轮评审的 P0 五条一口气做完的版本，界面上几乎没变，变的全是「出事时能不能查、能不能拦住」。一、lint 门禁进构建：之前 lint 只是随手跑，这次 :app:lintRelease 设成 abortOnError，首跑直接红——45 errors（33 条 media3 @UnstableApi 的 UnsafeOptInUsageError + 12 条 NewApi）。NewApi 全部改成 API 23 能用的写法而不是压制：HashMap.putIfAbsent → containsKey 判断、URLConnection.getContentLengthLong → 自己读 Content-Length 头、registerDefaultNetworkCallback → 低于 24 走 registerNetworkCallback(NetworkRequest)、ICU Transliterator 收口到一个带 SDK_INT 判断的 helper。现在 lint 0 error（108 warning 保留为提示）。二、主代码 !! 清零：真实 8 处（StreamResolver 6、UpdateManager 1、MainPanelsUi 1、PlaybackService 数据源装配 1），全部改成提前 return 或空安全分支，grep 结果只剩注释里的 2 处。三、内存与缓存自适应：TrackCache 的 900MB 从硬上限改成天花板，实际按设备可用空间的 1/8 收窄；App.onTrimMemory 在 RUNNING_LOW 以上时清封面内存缓存并把磁盘缓存压到 2/3，保留当前曲不被淘汰；工程根两个 780MB 的 java_pid*.hprof 已挪出仓库目录。四、R8 mapping 归档 + 还原工具：release 的 mapping.txt（25MB）由 CI 作为 artifact 长期保存，新增 tools/retrace.sh，一条命令把线上混淆堆栈还原成类名行号，已用假堆栈冒烟通过。五、targetSdk/compileSdk 升到 35（AGP 8.5.2→8.6.1，build-tools 固定 34.0.0），并补了 edge-to-edge 的 insets 安全垫，系统栏隐藏时 insets 为 0 无副作用。CI 也重写了：test job 跑单测 + lint 门禁 + 出包 + always 上传 mapping 与报告，新增 instrument job 在 GitHub 的 KVM 模拟器上跑 connectedDebugAndroidTest。APK 7133348 字节（比上版小 939 个字节，主要来自删掉的 !! 分支与新增 helper）；单测 162 条（2 skip，0 失败）；instrumentation 在本机车机 AVD 6/6 通过（OK 6 tests，231.978s）。模拟器实装：首页正常出界面、点播放后第 2/240 首《去年夏天》正常出声且进度走到 00:05/05:46，音效·音质面板 12 档 + 强度 + 音质选项齐全。",
-  "notesUrl": ""
+  "code": 176,
+  "versionCode": 176,
+  "versionName": "2.9.103",
+  "url": "https://aka.doubaocdn.com/s/K67zVtuwqn",
+  "mirrorUrl": "https://aka.doubaocdn.com/s/K67zVtuwqn",
+  "size": 7136085,
+  "sha256": "2007d5e04297f9387a9dfff8c1f154e733fa91e6f16b78591a206a35e886990a",
+  "generated": "2026-12-31T11:22:13+0800",
+  "notes": "2.9.103 是把上一轮缺点清单里排前三的 P0 全做掉的版本，核心只有一句话：该出声的时候必须出声，出声的时候必须真的在走。一、新增 PlayWatchdog（纯逻辑类，可单测）：每 2 秒采一次 Media3 的 playbackState / currentPosition / isPlaying / playWhenReady / mediaItemCount，判两种故障——「该响没响」（不是播放态且 playWhenReady 为假或已 ENDED，超过 3 秒启动宽限）返回 RESUME；「界面在播但没声·假播」（处于播放态但位置连续 6 秒不动）返回 RECOVER_STALL，后者会先给这首换一条新直链再 replaceMediaItem 续播，换不到就跳过下一首。二、看门狗自带护栏：用户手动暂停（selfPaused）直接不介入、导航占焦时不算故障、单次会话最多救 6 次、两次救场间隔 8 秒冷却，避免和自己抢控制权、避免无限重试打爆音源接口。三、首启/续播不自动起播这条没有做高风险的首启预处理改造，而是用 RESUME 兜底统一覆盖：真首装走通用分支后若第一首直链不可播落到 ENDED+位置0，看门狗会在宽限期后立刻补一次 play()，实测首启能自己响起来。四、单测从 162 增到 168 条（新增 PlayWatchdogTest 6 条：用户暂停不介入、停止启动宽限后 RESUME、ENDED+位置0 也 RESUME、位置冻结 6.5 秒触发 RECOVER、正常推进不误报、救场次数受上限约束），全绿 0 失败 2 skip；lint 仍 0 error。APK 7136085 字节（比 2.9.102 少 7363 字节）；instrumentation 在本机车机 AVD 6/6 通过。CI 侧同步修了冒烟 job：模拟器先 wm size 1920x1080 / density 240 强制横屏再跑 connectedDebugAndroidTest，失败时把用例名与断言直接 grep 进日志、并 pull 失败截图，不再只能看到「有过不及格的测试」一句。"
 }
