@@ -1,18 +1,18 @@
 {
-  "code": 182,
-  "versionCode": 182,
-  "versionName": "2.9.109",
-  "url": "https://aka.doubaocdn.com/s/sBSlQWU64T",
-  "mirrorUrl": "https://aka.doubaocdn.com/s/sBSlQWU64T",
-  "size": 7163791,
-  "sha256": "04d9ee94e73db123d7bbedeaba51e71d66ce74dcd1dd354963c87b824364e8cd",
-  "generated": "2026-12-31T20:52:00+0800",
+  "code": 183,
+  "versionCode": 183,
+  "versionName": "2.9.110",
+  "url": "https://aka.doubaocdn.com/s/OPg1NWcr4z",
+  "mirrorUrl": "https://aka.doubaocdn.com/s/OPg1NWcr4z",
+  "size": 7166771,
+  "sha256": "1aef0369d591200619e0407a29f20ef5a642de7f97b0098c39b6e67ca132f8dc",
+  "generated": "2026-12-31T22:45:00+0800",
   "highlights": [
-    "预热统计拆冷启动 / 稳态两桶，并给出 P50·P95，不再被冷启动的 27 秒拖成一个「看着像没用」的平均值",
-    "平台熔断补 24 小时历史：每站熔断几次、最近一次恢复在几点，面板上直接看",
-    "QQ 通道：工具箱填完 Cookie 就地跑一次 M800(320k) 出链自检，不用再手动再点一遍",
-    "两个新开关：断网恢复只走 Wi-Fi 续播、迟到救回是否自动插回队列"
+    "QQ 音乐 Cookie 不再明文躺在 preferences 里：改 Android Keystore AES-GCM 密文（enc:v1:），老明文升级后自动迁移并删掉明文键",
+    "会员结论带时间戳：再过 7 天就提醒重跑自检，不再一句“绿钻已生效”用一年",
+    "QQ 出链自检换成跨风格 6 首（流行/女声/大热/翻唱/纯音乐/古风）并同曲去重，末尾直接给“判定”结论",
+    "CI 冒烟：抽不到用例就当场报红并写 reason，gradle / install / adb devices 全部落进 tools/instrument-status.txt"
   ],
-  "notes": "2.9.109 不新增按钮，专修「验过了但看不见」的部分。一、预热统计口径（P1）：以前冷启动铺队列（按名搜索，实测 27～28 秒）和稳态（几百毫秒级）混在一个平均值里，看着像预热完全没用；现在以进程启动 30 秒为界拆两桶，稳态额外给 P50/P95（只取最近 60 次样本）；旧版本升级上来时有命中数但没样本，界面写「无样本」而不是假的 P50 0ms（模拟器上就是这么发现并修掉的）。工具箱另有「清预热统计」一行。二、平台熔断补 24 小时历史：以前只显示「当前熔断中」，看不出某站是不是今天反复抽风；现在每站一行「24h 熔断 n 次 · 当前是否熔断 · 最近恢复时间」，事件落 prefs，重启不丢。三、QQ 通道：工具箱本来就有 Cookie 粘贴框，但填完还得自己再点一次「QQ 出链自检」；现在填完自动跑一遍并直接出结果页（仍以 M800 320k 能不能出 purl 为判据）。四、断网恢复续播加「仅 Wi-Fi」（默认开）：车机常年插卡，网一回来就闷头拉整首 320k 账单会难看；移动网恢复时只提示一句、等你点播放，可在工具箱关掉。五、迟到救回加开关（默认开）：不想被「插回上一首」打断观感的人可以关掉，关后只记日志不入队。六、底部四个图标从 40dp 提到 48dp（满足最小触控区）、间距 10→8dp，队列面板下边距同步对齐 52dp；自检页左右滑阈值改为屏宽 12%，不再写死 60dp（720p 车机上那个阈值已近屏宽 1/6，轻划切不过去）。七、CI：冒烟从「整包跑」改为「一条用例一次 am instrument」，崩一条不连坐，失败时自动拉 logcat + tombstones；源码导入前校大小 + sha256（之前同一个 URL 下到过 1.39MB 的残缺包，解包后照样写 app_files=196，残缺目录就这样进了仓库）；构建状态文件里的 version 字段改由 python 解析（之前 heredoc 里 sed 转义被吃，写出来是空的，本轮已见 version=2.9.108 version_code=181 正常）；ci-diag 改为只允许手动触发。八、冒烟用例 toolboxRowTapOnDescriptionWorks 以前吐工具箱最后一行（恢复出厂），点了会叠弹窗，CI 上首条就崩、剩下 5 条全没执行；现在改吐「断网恢复只走 Wi-Fi 续播」这种点了只翻开关的行，断言标题 开/关 翻转，不依赖任何像素坐标。单测 190 条 0 失败 2 skip，lint 0 error 116 warning，APK 7163791 字节。诚实交代：一、P2-4（lint 警告分批清理，NewApi/UnusedResources）本轮没做，116 条 warning 原封不动；二、真车三项（音效 12 档听感、真分屏左导航右音乐持续出声、真方向盘切歌）仍未验，仍靠「真车自测」页等你上车点；三、QQ 绿钻 M800 整曲链路仍需你粘一次 Cookie 才能实证，仓库里没有也不会有你的 Cookie；四、CI 的 release 签名 4 个 Secret 仍未配，云端只出 debug 包；五、本轮 CI 跑的是逐条冒烟新版，但写总结时只能看到上一版（撒销总开关那次）的回写，逐条结果以仓库内 tools/instrument-status.txt 为准。",
-  "releaseNotes": "2.9.109（182）· 预热分冷启/稳态给分位数、熔断补 24h 历史、QQ Cookie 填完即自检、两个新开关、底部触控区 48dp、CI 冒烟逐条跑"
+  "notes": "2.9.110 是一个“不再相信自己上一句结论”的版本。一、Cookie 密文（P0）：以前 QQ 音乐账号 Cookie 是明文存在 shared_prefs 里（945 字符，含 qm_keyst、qqmusic_key），adb root 一句 cat 就能看光；现在走 Android Keystore（alias gufeng_secret_v1）AES-256-GCM 加密，前缀 enc:v1:，按密文串做内存缓存避免每次请求都过 Keystore；老用户首次读取时自动把明文迁成密文并删掉明文键（DiagLog 记一条“已迁移”），Keystore 不可用时才退化为明文并记日志，不会把用户卡死在“没 Cookie”。二、会员结论带时间（P1）：以前只存“是不是绿钻”，不存“什么时候探的”，2.9.109 实测在模拟器上就出现了“今天配置 Cookie + 只剩 30 秒试听”这种自相矛盾的旧结论；现在 vip_at 落盘，状态行变成“今天探测 / N 天前探测 / N 天前探测，建议重跑自检 / 结论时间未知，建议重跑自检”，且状态没变也会每 6 小时刷一次时间戳（本轮就是靠这条把上线前的 bug 抓出来的）。三、自检抽查集（P1）：以前固定“晴天 / 轻音乐 / 古筝”各取 2 首，6 条里两首晴天、三首纯音乐，拿它判断“热门歌能不能听”会误判；现在固定 6 条跨风格（晴天/周杰伦、光年之外/邓紫棋、孤勇者/陈奕迅、起风了/买辣椒也用券、Windy Hill/羽肿、青花瓷/周杰伦），同 songmid 只测一次，head 里多一行“未出链 N（无结果 X / 无 purl Y）”，末尾直接给判定：整条链路没出链 / 账号只有 30 秒试听 / 全部整曲，绿钻生效 / 同一账号整曲试听并存。四、lint StaticFieldLeak 8 条抑制（P1）：四个只放 applicationContext 的 object（FaultInject/GdApi/PlatformBreaker/SourcePicker）显式加 @SuppressLint 并写清楚为什么是误报，warning 116→108，别让噪音盖住真泄漏。五、CI 冒烟（P0）：旧 awk 只认“@Test 独占一行 + 下一行 fun”，抽空后 for 循环不执行、结果 0 条、任务赤红但看不出红在哪（上一版 instrument_total=0 就是这个原因）；现在改用 python 正则抽方法名，抽到 0 个直接 reason=no_methods 报红，gradle 构建输出 / adb install 返回码 / adb devices / boot_completed / 逐条 am instrument 尾部 / gradle 日志尾部全部写进 tools/instrument-status.txt，不登网页也能定位。单测 190 条 0 失败 2 skip，lint 0 error 108 warning，APK 7166771 字节。模拟器验收（2.9.109→2.9.110 原地升级）：明文 cookie 键消失、cookie_enc=enc:v1:… 1307 字符落盘、DiagLog 记“旧明文 Cookie 已迁移为 Keystore 密文（长度 945）”；自检 6 首全 ✓ 320k 整曲、首条 206 · 2048B / 10MB · audio/mpeg、判定“全部整曲，绿钻生效”；状态行从“结论时间未知”变为“今天探测”。诚实交代：一、真车三项（音效 12 档听感、真分屏左导航右音乐持续出声、真方向盘切歌）仍未验，模拟器不能替代；二、Android Keystore 在真机与 AVD 行为不同（AVD 上已验证可用），真机首次启动若 KeyStore 不可用会退化为明文并记日志，需你上车看工具箱；三、CI 的 release 签名 4 个 Secret 仍未配，云端只出 debug 包；四、P2 的 lint 其余 108 条 warning（GradleDependency / UnusedResources 等）本轮仍未清。",
+  "releaseNotes": "2.9.110（183）· QQ Cookie 改 Keystore 密文并自动迁移旧明文、会员结论带探测时间与新鲜度、自检出链改跨风格 6 首加“判定”行、lint 抑制 8 条误报、CI 冒烟抽不到用例当场报红并落中间日志"
 }
