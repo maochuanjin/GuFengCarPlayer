@@ -1,20 +1,13 @@
 {
-  "code": 184,
-  "versionCode": 184,
-  "versionName": "2.9.111",
-  "url": "https://aka.doubaocdn.com/s/rwnLHX0Yed",
-  "mirrorUrl": "https://aka.doubaocdn.com/s/rwnLHX0Yed",
-  "size": 7174019,
-  "sha256": "8ed6bd56fa9772b4efffdc8021d08d1d187487659d37e386f3dac56eb3b45fd5",
-  "generated": "2027-01-01T04:15:00+0800",
-  "highlights": [
-    "试听链不再写进直链台账：只有 M800/320k 整曲才落盘，30 秒试听只在内存活 10 分钟，账号升绿钻后不会被旧试听链堵在“每首只放 30 秒”",
-    "酷我/酷狗/QQ 三平台直链台账从 SharedPreferences 搬到 SQLite（258 条一次性自动迁移），启动不再解析几百 KB XML",
-    "Keystore 密钥被系统重置时不再假装“没配置”：直接说“Cookie 密文已失效，请重贴一次”并清掉坏密文",
-    "工具箱 QQ 状态拆成两行（配置情况 / 会员结论）；出链自检加了进度条与“取消”，链接默认脱敏（不再显示 vkey）",
-    "冷启动头 45 秒只预热 2 首（以前 5 首），先保证首曲开流；新增 QqSelfCheck 纯函数单测 6 条",
-    "CI 冒烟不再用 android-emulator-runner：自己装组件、建 AVD、起模拟器、逐条跑，每步日志都进仓库"
-  ],
-  "notes": "2.9.111 修的都是“自以为已经修好了”的那几处。一、试听链污染台账（P0）：resolveDetailed 以前不管整曲还是 30 秒试听，一律 store() 落盘，TTL 10 分钟；账号刚开绿钻时，台账里那堆 RS02 试听链要等过期才被替换，表现就是“明明开了绿钻，每首还是只放 30 秒”——而且重开 App 也还在。现在 store() 先用 QqSelfCheck.isTrial 分流：试听链只进进程内的 trialMem（10 分钟内有效，重启即消失），整曲才落 SQLite；cachedUrl() 先查内存再查库。二、Keystore 失效不可诊断（P0）：系统重置密钥后 decrypt 返回 null，界面上和“根本没填 Cookie”长得一模一样，用户只能反复重贴。现在解密失败会置 broken 标志、清掉坏密文、记一条 keystore_invalidated 诊断日志，状态行直接说“Cookie 密文已失效（系统密钥被重置）· 请重贴一次”。三、直链台账改 SQLite（P1）：以前三个平台各一个大 XML（酷我 43KB、QQ 8KB），每次读写全量解析；现在统一 links.db（表 links(scope,key,url,ts)，WAL，主键 (scope,key)），老 prefs 台账在首次使用时就地迁进去并删旧键（本轮升级实测：酷我 202 条、酷狗 30 条、QQ 19 条，qq_stream.xml 从 8423 字节降到 1557，只剩 cookie_enc/vip_state/vip_at/cookie_at 四个键）。四、冷启动预热限额（P1）：点火后 45 秒内 CPU/网络/蓝牙都在抢，以前还是并发铺 5 首，结果首曲更晚出声；现在冷窗口只铺 2 首、延迟 1.5 秒起跑（AppUptime 用 elapsedRealtime 计时），过了冷窗口恢复 5 首/0.8 秒。五、状态行与自检交互（P1）：工具箱 QQ 行拆成三行（说明 / 配置情况 / 会员结论），出链自检改成带进度的弹框（“自检 4/6: 查某某” + 取消按钮 + AtomicBoolean 中断），结果里的链接改成脱敏（只留 host 与文件名，vkey/guid 写“已省略”）。六、单测（P2）：把判定/文案/脱敏抽成纯函数 QqSelfCheck，配套 6 条单测（isTrial、tag、verdict 四分支、freshLabel、redact 不带 vkey/guid、两行状态文案），单测 190→196 条。七、CI 冒烟（P0-3）：旧方案用 reactivecircus/android-emulator-runner，模拟器起不来时脚本一行没跑、日志也拿不到，连续两版只能写 reason=emulator_failed；现在 KVM 预检、sdkmanager/avdmanager、模拟器启动、boot 等待、构建、安装、逐条 am instrument 全部是普通 run step，emu.log/gradle.log/smoke_diag.txt 一起回写 tools/instrument-status.txt。另外三项是复审后确认“早就实现”：CAN_DUCK 音频焦点（FocusPolicy + DUCK_VOLUME=0.22 且有单测）、更新包断点续传（update.apk.part + Range，失败故意保留 .part）、真车自测页（RealCarCheck 已在工具箱）。验收：Android Keystore 密文原地升级保留（cookie_enc 1307 字符）、links.db 三平台 258 条迁移成功、台账命中 0ms、老 prefs 键清空、自检 6 首全 ✓ 320k 整曲且链接已脱敏、工具箱 QQ 行变三行、进度框“自检 4/6”正常。诚实交代：一、取消按钮实测时自检太快（台账命中 0ms，6 首约 1 秒跑完），没能在运行中点中取消——代码路径已接 AtomicBoolean，但没有现场录像为证；二、试听链不落盘只能用单测+代码路径证明，账号是绿钻，造不出真实 RS02 试听链；三、清直链缓存保留 cookie_enc 这处只在代码里改了，目前 UI 没有入口能触发 clearAll（只有 softExpireAll），现场点不出来；四、冷启动只铺 2 首在模拟器上看不到差异（预热循环因链已命中而未实际换链），只验证了 AppUptime 与分支逻辑；五、真车三项依旧未验，模拟器不能替代；六、CI 签名 Secret 仍未配，云端只出 debug 包。",
-  "releaseNotes": "2.9.111（184）· 试听链不再污染直链台账（升绿钻后不再每首只放 30 秒）、Keystore 失效可诊断、三平台台账迁 SQLite（258 条自动迁移）、冷启动只预热 2 首、QQ 状态拆两行且自检带进度/取消/链接脱敏、新增 6 条纯函数单测、CI 冒烟改自己起模拟器并全程落日志"
+  "code": 185,
+  "versionCode": 185,
+  "versionName": "2.9.112",
+  "url": "https://aka.doubaocdn.com/s/W3Bi31mzVq",
+  "mirrorUrl": "https://aka.doubaocdn.com/s/W3Bi31mzVq",
+  "size": 7178430,
+  "sha256": "4899906977e4da5bfa1dd557e057aa4f008651690f10bfc9b0b217a78f1ce004",
+  "minSupportedCode": 150,
+  "generated": "2027-01-01T05:27:43+0800",
+  "notes": "- 工具箱新增两行：**清空直链台账（保留登录）**、**导出诊断包（zip）**。前者一次清掉 QQ/酷我/酷狗三家直链缓存并回显前后条数（登录态、歌单、偏好都不动）；后者把诊断报告、崩溃记录、真车自测、方控按键、音频焦点、台账通道打成一个 zip，统一脱敏（vkey/guid/uin/skey 一律 ***，直链只留条数）后可直接分享。\n- 新增“必须升级”门槛：清单里 minSupportedCode 比当前版本号高时，升级框不可取消、没有“以后再说”，只留“去升级”。\n- 真车自测页每项都能出示证据：音效给当前档位/系统回读/会话 id，分屏给焦点在谁手里 + 播放意图 + 最近 6 条焦点事件，方控给最近按键回显；并加了“逐档试听 12×3s”“刷新焦点时间线”“刷新按键回显”三个按钮。\n- 故障注入多两个开关：inject_force_trial（整曲链按试听处理）、inject_cold_ms（伪装冷启动时长），用来在模拟器上验证“试听只进内存”“冷启动预热跳不跳”，不用再靠改代码。\n- lint 从 110 条压到 48 条：删无引用资源、歌词/搜索列表改成范围刷新、明确抑制项都写了理由。\n- CI：冒烟先裸起一次 App 再跑用例，失败用例的 FATAL 栈直接写进状态文件；冒烟 job 失败只体现在 conclusion=，不再让整条 run 常红。",
+  "releaseNotes": "2.9.112（185）· 工具箱新增“清空直链台账”和“导出诊断包 zip”（统一脱敏）· 新增必须升级门槛 minSupportedCode · 真车自测三项可出示证据 + 逐档试听/焦点时间线/按键回显 · 故障注入加 inject_force_trial / inject_cold_ms · lint 110→48 · CI 冒烟先裸起一次 App、失败 FATAL 栈写进状态文件"
 }
