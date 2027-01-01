@@ -1,13 +1,13 @@
 {
-  "code": 189,
-  "versionCode": 189,
-  "versionName": "2.9.116",
-  "url": "https://aka.doubaocdn.com/s/5Sy1aMMfvm",
-  "mirrorUrl": "https://aka.doubaocdn.com/s/5Sy1aMMfvm",
-  "size": 7200307,
-  "sha256": "5b1d86ec9484b2dc899ecd83bde2d5daf4c869e29f9118491629983b02ba9300",
+  "code": 190,
+  "versionCode": 190,
+  "versionName": "2.9.117",
+  "url": "https://aka.doubaocdn.com/s/midj7Vohyl",
+  "mirrorUrl": "https://aka.doubaocdn.com/s/midj7Vohyl",
+  "size": 7200948,
+  "sha256": "3ce26d9e8cc3dade31f34b6658a64cad5eb104dd870cddff0a97715f13b5c7ac",
   "minSupportedCode": 150,
-  "generated": "2027-01-01T11:42:00+0800",
-  "notes": "- 分平台实播率（P1-4）：工具箱新增「分平台实播率（4 平台 × 2 首）」，**绕过兜底链**、强行指定平台取链（酷狗 / 酷我 / QQ / 镜像各两首同一对歌），再真读 2048 字节。原来 10 首那条走兜底链，九首都被镜像接走，酷狗冒我全挂也看不出来。模拟器实测：可播 6/8 · 用时 5 秒 · 镜像 2/2 · 酷狗 冷却中（连空 3 次）· 酷我 2/2 · QQ 2/2——哪家挂了现在一眼分得清。\n- 焦点事件丢失兜底（P0-3）：被抢后 7.5 秒没有 GAIN 也没任何续命事件，自动主动重申请焦点并把「因焦点暂停」的那首接回；申不到也照样续播（哑着也比停着强）。以前只靠看门狗把过期标志判成 stale 再补一次 play()，但焦点没要回来补播也可能是哑的。\n- 线程闸口扩到音效与媒体会话（P1-6）：PlayerGate.guard(kind) 复用同一套计数与严格模式，AudioFx.attach / attachBySession 与 MediaSession 构建处都设卡；真车自测页标题改成「线程越界：N 次」，三类越界一起数。\n- 选包链路留痕（P1-7）：拉起文件选择器、选择器返回空（用户取消）、拉不起（无文件管理器）全部写诊断日志，不再只弹 2 秒 toast —— 事后查得到到底点了没点、选没选中。\n- 诊断日志留 3 份（P2-8）：roll.log 滚动改成 roll.1→roll.2→roll.3（以前只留 1 份，崩前后一轮就把「崩之前那几十行」挤掉了）。\n- 自测结果全部进诊断包：「音源实播率」之外新增「分平台实播率」一行。\n- 单测 222 条 0 失败（本次未新增单测：新逻辑全在 suspend + Android 运行时上下文里，详见交付说明）、lint 0；APK 7,200,307 字节，签名指纹未变（b89be28f…130a）。",
-  "releaseNotes": "2.9.116（189）· 工具箱新增「分平台实播率（4 平台 × 2 首）」绕过兜底链逐平台取链（模拟器实测 6/8：镜像 2/2 · 酷狗 冷却中 · 酷我 2/2 · QQ 2/2）· 焦点事件丢失 7.5 秒自动重申请并续播 · 线程闸口扩到音效与媒体会话（真车自测页三类一起数）· 选包全链路留诊断日志 · 诊断日志留 3 份 · 单测 222 条 0 失败、lint 0"
+  "generated": "2027-01-01T12:10:45+0800",
+  "notes": "- 焦点兜底从\"只在日志里出现一行\"变成可核对的数据：诊断包「5-音频焦点.txt」和真车自测页的分屏证据里都会写出「兜底重申请 N 次」，并标出最近一次是要回焦点还是被拒但照样续播。分屏后没声音到底是不是丢 GAIN，不用再靠猜。\n- 崩溃记录补上\"崩溃前被轮转掉的那段\"：崩溃那一刻内存环里往往只有十几行，真正有用的现场躺在 roll.1/roll.2 里，现在会一起抄进 crash 文件（各 60 行，带文件时间戳）。\n- 发版脚本 tools/release.sh 补到能一条命令走完：--src-zip auto 打源码包并自证不含签名材料（.jks/keystore.properties/local.properties 一旦混入当场失败），--check-only 只核对\"产物↔update.json↔单测↔lint\"四边一致、不改任何文件，--publish-json 吐一份可直接喂自动化的清单，--no-bump / --src-zip-keep / --src-zip-url 用于重跑同一版时不改号、不重新打包、只补直链。\n- release-state.txt 现在带 src_zip_url / src_zip_size / src_zip_sha256，一份文件就能说清\"这一版发的到底是哪个包、哪份源码\"。\n- 单测 223 条（新增 1 条：兜底计数与最近一次结果），lint No issues found.",
+  "releaseNotes": "2.9.117（190）· 焦点兜底从\"只在日志里出现一行\"变成可核对的数据 · 崩溃记录补上\"崩溃前被轮转掉的那段\" · 发版脚本 tools/release.sh 补到能一条命令走完"
 }
