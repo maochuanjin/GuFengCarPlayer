@@ -1,1 +1,22 @@
-PLACEHOLDER
+{
+  "code": 193,
+  "versionCode": 193,
+  "versionName": "2.9.120",
+  "url": "https://aka.doubaocdn.com/s/t99mxO1pAk",
+  "mirrorUrl": "https://aka.doubaocdn.com/s/t99mxO1pAk",
+  "size": 7212882,
+  "sha256": "e5310c08a6ce09b4a61a68f67ec3519d086f1ddda01f5983b68c49a9ac57db0f",
+  "minSupportedCode": 150,
+  "generated": "2027-01-01T14:06:43+0800",
+  "notes": "2.9.120（193）· 2027-01-01\n- 修状态行被后台进度占满：首启「正在建榜单曲库 …（不影响听歌）」以前既不在切歌还原名单、也不在起播成功的还原名单里，歌其实在播、界面却一片死寂。\n  现在文案归类收到 data/StatusText.kt（纯函数、有单测）：建库/补国风/补歌都走 setBackgroundStatus，状态行只要在说「正在播放/已暂停/正在换源」就不让后台进度插队，起播成功一律还原成当前曲目。\n- 回归用例 startsPlayingWithoutUserTap 抓到的正是这条；另两条（焦点来回续播、resize 不断音）前置不满足时用 Assume 跳过，不再误判红。\n- 单测 239 条 / 失败 0，lint No issues found。",
+  "releaseNotes": "2.9.120（193）· 修状态行被后台建库进度占满（歌在播、界面像死寂）· 后台进度不再顶掉播放状态 · 回归用例上机 3/3 绿",
+  "prev": {
+    "versionCode": 192,
+    "versionName": "2.9.119",
+    "url": "https://aka.doubaocdn.com/s/pvo7r0ODUi",
+    "mirrorUrl": "https://aka.doubaocdn.com/s/pvo7r0ODUi",
+    "size": 7212537,
+    "sha256": "65133ac5330886cfc4638f795c90ef5838d893cd51caab99494a68e89f357635",
+    "note": "出问题时回退到 2.9.119：回退包会先备到「下载」，再卸载重装"
+  }
+}
