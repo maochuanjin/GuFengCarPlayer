@@ -1,14 +1,22 @@
 {
-  "code": 191,
-  "versionCode": 191,
-  "versionName": "2.9.118",
-  "url": "https://aka.doubaocdn.com/s/rT4wa85IUm",
-  "mirrorUrl": "https://aka.doubaocdn.com/s/rT4wa85IUm",
-  "size": 7202287,
-  "sha256": "31b30edd8b0fbc9eea7f629946094f774de1dd4844e4fdfd628f4952378ad863",
+  "code": 192,
+  "versionCode": 192,
+  "versionName": "2.9.119",
+  "url": "https://aka.doubaocdn.com/s/pvo7r0ODUi",
+  "mirrorUrl": "https://aka.doubaocdn.com/s/pvo7r0ODUi",
+  "size": 7212537,
+  "sha256": "65133ac5330886cfc4638f795c90ef5838d893cd51caab99494a68e89f357635",
   "minSupportedCode": 150,
-  "signatureChanged": true,
-  "generated": "2027-01-01T12:44:44+0800",
-  "notes": "- ⚠ 这一版换了签名（2027 轮换）：旧的 release keystore 曾随源码包外流，整库退役。不能覆盖安装——请先卸载旧版，再装这个包；卸载会清揉喜欢列表、播放进度、音效档位与登录态（QQ 音乐要重新粘 Cookie）。应用内更新框现在会直接说明这一点，不再表现成“点了没反应”。\n- CI 签名口径写清楚（P0-1）：没配 4 个 release Secret 时，Actions 产出的包会被改名成 app-release-verify-only-unsigned.apk，并附带一份「签名口径.txt」写明只能验证编译/单测/lint、不可上车；配了 Secret 才走真签名。\n- 焦点兜底计数落盘（P0-2）：从“只在内存里”改成“本次会话 + 历史累计”两个数都留，杀进程再回来还查得到历史次数与最近一次是要回焦点还是被拒。\n- 诊断包体积收口（P1-7）：单条目上限 6 万字符、整包上限 40 万字符，超了按比例截断并写明截断位置；新增包内「0-说明.txt」，写明收了什么、哪些字段被脱敏、Cookie 从头到底不进包。\n- 发版脚本加两道闸：--allow-signer-change（指纹变了必须显式放行）与 --signature-changed（把换签名写进清单，应用内弹框据此提示先卸载）。\n- 单测 226 条（新增 3 条：兜底措辞的三种情形），lint No issues found.",
-  "releaseNotes": "2.9.118（191）· ⚠ 这一版换了签名（2027 轮换） · CI 签名口径写清楚（P0-1） · 焦点兜底计数落盘（P0-2）"
+  "generated": "2027-01-01T13:03:01+0800",
+  "prev": {
+    "versionCode": 191,
+    "versionName": "2.9.118",
+    "url": "https://aka.doubaocdn.com/s/rT4wa85IUm",
+    "mirrorUrl": "https://aka.doubaocdn.com/s/rT4wa85IUm",
+    "size": 7202287,
+    "sha256": "31b30edd8b0fbc9eea7f629946094f774de1dd4844e4fdfd628f4952378ad863",
+    "note": "出问题时回退到 2.9.118：回退包会先备到「下载」，再卸载重装"
+  },
+  "notes": "- 回退通道（P0-1）：清单新增 prev 段；工具箱「回退到上一版」会先下回退包并校验 sha256/包名/签名，再把包和喜欢/歌单备份一起放进公共「下载/GuFengCarPlayer」，然后照三步卸载重装。系统不允许安装版本号更低的包，所以回退一定是「先卸载再装」，界面从一开始就这么说，不再给假承诺。\n- 崩溃护栏（P0-3）：同一个坑连崩 3 次，下次启动进安全模式——预热/预换链/图表刷新/自动检查更新全关，只保「能起、能播、能切歌」；稳定播 60 秒自动清零。状态行尾部标「安全模式」。\n- 三条真机回归搬进 instrumentation（P0-2）：起播必须进播放态、被抢焦点后必须续播、缩窗/分屏不能断音；以前这三件只能人上车点。\n- 暂停状态只留 PlayIntent 一个真源，撤掉两处重复写盘。\n- 单测 234 条（新增 8 条：崩溃判据/指纹、prev 三种写法、回退文案），lint No issues found。",
+  "releaseNotes": "2.9.119（192）· 加了回退通道（清单 prev + 工具箱回退） · 崩溃护栏（连崩 3 次进安全模式） · 三条真机回归搬进 instrumentation"
 }
