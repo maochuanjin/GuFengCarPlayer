@@ -1,13 +1,14 @@
 {
-  "code": 190,
-  "versionCode": 190,
-  "versionName": "2.9.117",
-  "url": "https://aka.doubaocdn.com/s/midj7Vohyl",
-  "mirrorUrl": "https://aka.doubaocdn.com/s/midj7Vohyl",
-  "size": 7200948,
-  "sha256": "3ce26d9e8cc3dade31f34b6658a64cad5eb104dd870cddff0a97715f13b5c7ac",
+  "code": 191,
+  "versionCode": 191,
+  "versionName": "2.9.118",
+  "url": "https://aka.doubaocdn.com/s/rT4wa85IUm",
+  "mirrorUrl": "https://aka.doubaocdn.com/s/rT4wa85IUm",
+  "size": 7202287,
+  "sha256": "31b30edd8b0fbc9eea7f629946094f774de1dd4844e4fdfd628f4952378ad863",
   "minSupportedCode": 150,
-  "generated": "2027-01-01T12:10:45+0800",
-  "notes": "- 焦点兜底从\"只在日志里出现一行\"变成可核对的数据：诊断包「5-音频焦点.txt」和真车自测页的分屏证据里都会写出「兜底重申请 N 次」，并标出最近一次是要回焦点还是被拒但照样续播。分屏后没声音到底是不是丢 GAIN，不用再靠猜。\n- 崩溃记录补上\"崩溃前被轮转掉的那段\"：崩溃那一刻内存环里往往只有十几行，真正有用的现场躺在 roll.1/roll.2 里，现在会一起抄进 crash 文件（各 60 行，带文件时间戳）。\n- 发版脚本 tools/release.sh 补到能一条命令走完：--src-zip auto 打源码包并自证不含签名材料（.jks/keystore.properties/local.properties 一旦混入当场失败），--check-only 只核对\"产物↔update.json↔单测↔lint\"四边一致、不改任何文件，--publish-json 吐一份可直接喂自动化的清单，--no-bump / --src-zip-keep / --src-zip-url 用于重跑同一版时不改号、不重新打包、只补直链。\n- release-state.txt 现在带 src_zip_url / src_zip_size / src_zip_sha256，一份文件就能说清\"这一版发的到底是哪个包、哪份源码\"。\n- 单测 223 条（新增 1 条：兜底计数与最近一次结果），lint No issues found.",
-  "releaseNotes": "2.9.117（190）· 焦点兜底从\"只在日志里出现一行\"变成可核对的数据 · 崩溃记录补上\"崩溃前被轮转掉的那段\" · 发版脚本 tools/release.sh 补到能一条命令走完"
+  "signatureChanged": true,
+  "generated": "2027-01-01T12:44:44+0800",
+  "notes": "- ⚠ 这一版换了签名（2027 轮换）：旧的 release keystore 曾随源码包外流，整库退役。不能覆盖安装——请先卸载旧版，再装这个包；卸载会清揉喜欢列表、播放进度、音效档位与登录态（QQ 音乐要重新粘 Cookie）。应用内更新框现在会直接说明这一点，不再表现成“点了没反应”。\n- CI 签名口径写清楚（P0-1）：没配 4 个 release Secret 时，Actions 产出的包会被改名成 app-release-verify-only-unsigned.apk，并附带一份「签名口径.txt」写明只能验证编译/单测/lint、不可上车；配了 Secret 才走真签名。\n- 焦点兜底计数落盘（P0-2）：从“只在内存里”改成“本次会话 + 历史累计”两个数都留，杀进程再回来还查得到历史次数与最近一次是要回焦点还是被拒。\n- 诊断包体积收口（P1-7）：单条目上限 6 万字符、整包上限 40 万字符，超了按比例截断并写明截断位置；新增包内「0-说明.txt」，写明收了什么、哪些字段被脱敏、Cookie 从头到底不进包。\n- 发版脚本加两道闸：--allow-signer-change（指纹变了必须显式放行）与 --signature-changed（把换签名写进清单，应用内弹框据此提示先卸载）。\n- 单测 226 条（新增 3 条：兜底措辞的三种情形），lint No issues found.",
+  "releaseNotes": "2.9.118（191）· ⚠ 这一版换了签名（2027 轮换） · CI 签名口径写清楚（P0-1） · 焦点兜底计数落盘（P0-2）"
 }
